@@ -22,13 +22,19 @@ const Navbar: React.FC<NavbarProps> = ({ activeSection, onNavigate }) => {
   const [isDrawerMounted, setIsDrawerMounted] = useState(false);
   const drawerRef = useRef<HTMLDivElement | null>(null);
 
-  // Sync mount state and GSAP open/close transitions
+  // Lock body scroll strictly based on open state
+  useEffect(() => {
+    document.body.style.overflow = isMobileMenuOpen ? 'hidden' : '';
+    return () => {
+      document.body.style.overflow = '';
+    };
+  }, [isMobileMenuOpen]);
+
+  // Sync mount state and GSAP close transition
   useEffect(() => {
     if (isMobileMenuOpen) {
       setIsDrawerMounted(true);
-      document.body.style.overflow = 'hidden';
     } else if (isDrawerMounted) {
-      document.body.style.overflow = '';
       const drawer = drawerRef.current;
       if (!drawer || prefersReducedMotion()) {
         setIsDrawerMounted(false);
@@ -53,9 +59,6 @@ const Navbar: React.FC<NavbarProps> = ({ activeSection, onNavigate }) => {
       }, drawerRef);
       return () => ctx.revert();
     }
-    return () => {
-      document.body.style.overflow = '';
-    };
   }, [isMobileMenuOpen, isDrawerMounted]);
 
   // Animate drawer in when mounted

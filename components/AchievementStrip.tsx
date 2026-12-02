@@ -11,6 +11,7 @@ const AchievementStrip: React.FC = () => {
   const [selectedAchievement, setSelectedAchievement] = useState<AchievementDetail | null>(null);
 
   const conciseDescriptions: Record<string, string> = {
+    'nasa-space-apps-2026': 'Won the Best Creative Solution Award and selected as a Local Nominee at the 48-hour NASA Space Apps Challenge 2026 for ORBITAL.',
     'codeneura': 'Awarded 1st place for optimal algorithmic problem-solving and computational complexity under timed constraints.',
     'national-ai-hackathon': 'Selected in the top 5 finalists out of 100+ state engineering teams for Avana V2 spatial intelligence.',
     'state-hackathon-gmit': 'Delivered an end-to-end community emergency support platform under strict 24-hour sprint constraints.',
@@ -36,7 +37,7 @@ const AchievementStrip: React.FC = () => {
               </h2>
               <div className="flex flex-wrap items-center gap-3 mt-2.5">
                 <span className="inline-block -rotate-2 px-3 py-0.5 rounded-full bg-[#F7D917] text-[#050505] font-mono text-[10px] sm:text-xs font-bold uppercase tracking-wider">
-                  ✦ 05 Citations ✦
+                  ✦ 06 Citations ✦
                 </span>
                 <p className="font-serif italic text-sm sm:text-base md:text-lg text-[#8E8E93]">
                   Documented competition records from collegiate, state, and national hackathons.

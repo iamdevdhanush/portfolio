@@ -22,6 +22,13 @@ export const homeSEO: SEOData = {
 };
 
 export const projectSEO: Record<string, SEOData> = {
+  'orbital': {
+    title: 'ORBITAL — The Machines Remain. The Stories Live On. | Dhanush D Prabhu',
+    description: 'ORBITAL is an interactive digital museum exploring human-made machines and scientific instruments on the Moon and Mars. Best Creative Solution Award & Local Nominee at NASA Space Apps Challenge 2026.',
+    ogTitle: 'ORBITAL — Interactive Space Archaeology Museum (NASA Space Apps 2026)',
+    ogDescription: 'Created for NASA\'s "Abandoned but not Forgotten" challenge using React, TypeScript, Three.js, React Three Fiber, Zustand, GSAP, and Framer Motion.',
+    canonical: '/project/orbital',
+  },
   'avana-v2': {
     title: 'Avana V2 — Multi-Agent AI Safety Platform | Dhanush D Prabhu',
     description: 'Avana V2 is a multi-agent AI safety platform built with FastAPI, PostGIS, and Gemini AI. Features geospatial risk scoring, safety heatmaps, and intelligent routing for urban safety analytics.',

@@ -2,6 +2,53 @@ import type { AchievementDetail } from '../types';
 
 export const achievementsData: AchievementDetail[] = [
   {
+    id: 'nasa-space-apps-2026',
+    title: 'NASA Space Apps Challenge 2026 — Best Creative Solution Award',
+    subtitle: 'Best Creative Solution Award & Local Nominee — ORBITAL (48-Hour Hackathon)',
+    eventName: 'NASA Space Apps Challenge 2026',
+    award: 'Best Creative Solution Award',
+    date: 'November 14–15, 2026',
+    location: 'Shivamogga, Karnataka, India',
+    organization: 'JNN College of Engineering (JNNCE), Shivamogga',
+    projectTitle: 'ORBITAL',
+    badge: 'Best Creative Solution · Local Nominee',
+    rank: 'Local Nominee',
+    category: 'Space Archaeology & Interactive 3D Digital Museum',
+    projectOverview: 'Built ORBITAL during the 48-hour NASA Space Apps Challenge 2026 for NASA\'s "Abandoned but not Forgotten" challenge — an interactive digital museum exploring human-made machines and scientific instruments left behind on the Moon and Mars.',
+    problemStatement: 'Transforming scattered planetary mission archives, scientific data, and historical spacecraft records into an engaging, accessible interactive museum experience within 48 hours.',
+    whatIBuilt: 'An interactive space archaeology web experience featuring Moon and Mars exhibition destinations, interactive 3D models via Three.js and React Three Fiber, curated storytelling, and virtual museum curator Dr. Mae Vance.',
+    individualContributions: [
+      'Engineered ORBITAL using React, TypeScript, Vite, Tailwind CSS, Three.js, React Three Fiber, Zustand, GSAP, and Framer Motion.',
+      'Incorporated NASA planetary archives, scientific information, historical imagery, and NASA 3D resources.',
+      'Presented the live interactive museum and demonstration at JNNCE, Shivamogga.'
+    ],
+    technologies: ['React', 'TypeScript', 'Three.js', 'React Three Fiber', 'Zustand', 'GSAP', 'Framer Motion', 'Tailwind CSS'],
+    technicalChallenges: [
+      'Designing and shipping an interactive 3D planetary museum and multi-chapter documentary flow within a 48-hour hackathon.',
+      'Integrating NASA planetary data and 3D hardware resources while keeping UI transitions responsive.'
+    ],
+    solutions: [
+      'Separated 3D scene rendering from documentary UI state with Zustand and React Three Fiber.',
+      'Choreographed chapter transitions with GSAP and Framer Motion to guide visitors smoothly through Moon and Mars exhibits.'
+    ],
+    finalResults: [
+      'Winner of the Best Creative Solution Award at JNN College of Engineering (JNNCE), Shivamogga.',
+      'Selected as a Local Nominee from the November 14–15, 2026 48-hour international hackathon.'
+    ],
+    keyTakeaways: [
+      'Strong visual storytelling paired with real scientific archives turns technical history into a memorable experience.',
+      'Disciplined scope and modular 3D architecture enable ambitious creative builds inside 48-hour sprints.'
+    ],
+    eventPhotos: [],
+    personalPhotos: [
+      {
+        url: '/projects/orbital-hero.png',
+        caption: 'ORBITAL — NASA Space Apps Challenge 2026 Local Nominee',
+        isPlaceholder: false
+      }
+    ]
+  },
+  {
     id: 'codeneura',
     title: 'CodeNeura Inter-College Tech-a-Thon',
     subtitle: '1st Place Winner — Algorithmic Problem Solving & Execution',

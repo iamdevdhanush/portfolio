@@ -109,6 +109,17 @@ const ProjectDetailPage: React.FC<ProjectDetailPageProps> = ({ project, allProje
                 <span>Live System</span>
               </a>
             )}
+            {project.demoLink && (
+              <a
+                href={project.demoLink}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-full border border-[#27272A] bg-[#0C0C0E] text-[#F4F3EE] hover:border-[#F7D917] hover:text-[#F7D917] font-mono text-xs font-bold uppercase tracking-wider transition-colors min-h-[44px]"
+              >
+                <ExternalLink className="w-4 h-4" />
+                <span>Project Demo</span>
+              </a>
+            )}
           </div>
         </div>
 
@@ -124,6 +135,64 @@ const ProjectDetailPage: React.FC<ProjectDetailPageProps> = ({ project, allProje
           ))}
         </div>
       </div>
+
+      {/* Event Recognition & Quote Banner (when present, e.g. ORBITAL) */}
+      {(project.eventMeta || project.quote) && (
+        <div className="case-study-reveal mb-8 sm:mb-10 bg-[#0C0C0E] border border-[#F7D917]/40 rounded-2xl p-5 sm:p-7 space-y-4">
+          {project.eventMeta && (
+            <div className="flex flex-wrap items-center justify-between gap-3 pb-4 border-b border-[#1E1E22] font-mono text-xs">
+              <div className="space-y-1">
+                <span className="text-[#F7D917] font-bold uppercase tracking-wider block">
+                  {project.eventMeta.event}
+                </span>
+                <span className="text-[#8E8E93] block">
+                  {project.eventMeta.dates} · {project.eventMeta.venue}
+                </span>
+              </div>
+              <div className="flex flex-wrap gap-2">
+                {project.eventMeta.recognition.map((rec) => (
+                  <span
+                    key={rec}
+                    className="px-3 py-1 rounded-full bg-[#050505] border border-[#27272A] text-[#F4F3EE] font-bold text-[11px] uppercase"
+                  >
+                    {rec}
+                  </span>
+                ))}
+              </div>
+            </div>
+          )}
+
+          {project.quote && (
+            <blockquote className="font-serif italic text-lg sm:text-2xl text-[#F4F3EE] leading-snug">
+              “{project.quote}”
+            </blockquote>
+          )}
+        </div>
+      )}
+
+      {/* Authentic Visual Screenshots Gallery (when available) */}
+      {project.images && project.images.length > 0 && (
+        <div className="case-study-reveal mb-8 sm:mb-12 grid grid-cols-1 md:grid-cols-2 gap-4 sm:gap-6">
+          {project.images.map((src, idx) => (
+            <div key={src} className="bg-[#0C0C0E] border border-[#1E1E22] rounded-2xl p-2.5 sm:p-3 space-y-2">
+              <div className="relative w-full aspect-[16/10] rounded-xl overflow-hidden border border-[#1E1E22] bg-[#050505]">
+                <img
+                  src={src}
+                  alt={`${project.title} live application screenshot ${idx + 1}`}
+                  width="720"
+                  height="450"
+                  loading="lazy"
+                  className="w-full h-full object-cover object-top"
+                />
+              </div>
+              <div className="px-1 flex items-center justify-between font-mono text-[10px] text-[#8E8E93]">
+                <span>FIG 0{idx + 1} // LIVE DEPLOYMENT CAPTURE</span>
+                <span className="text-[#F7D917]">ACTUAL BUILD</span>
+              </div>
+            </div>
+          ))}
+        </div>
+      )}
 
       {/* 6-Part Editorial Case Study */}
       <div className="space-y-6 sm:space-y-10 md:space-y-12">
@@ -284,6 +353,37 @@ const ProjectDetailPage: React.FC<ProjectDetailPageProps> = ({ project, allProje
                   <span className="text-[#F7D917] font-mono font-bold shrink-0">•</span>
                   <span>{item}</span>
                 </div>
+              ))}
+            </div>
+          </section>
+        )}
+
+        {/* 07 — Scientific & Archival Resources (when present) */}
+        {project.resources && project.resources.length > 0 && (
+          <section className="bg-[#0C0C0E] border border-[#1E1E22] rounded-2xl p-5 sm:p-8 md:p-10 space-y-4">
+            <div className="flex items-center justify-between pb-3 border-b border-[#1E1E22]">
+              <span className="font-mono text-[10px] sm:text-xs font-bold uppercase tracking-widest text-[#3B3BFF]">
+                07 // Incorporated NASA Scientific Resources
+              </span>
+              <span className="font-mono text-[10px] sm:text-xs text-[#8E8E93]">
+                PRIMARY ARCHIVES
+              </span>
+            </div>
+
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+              {project.resources.map((res) => (
+                <a
+                  key={res.url}
+                  href={res.url}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="p-3.5 sm:p-4 bg-[#050505] border border-[#1E1E22] hover:border-[#F7D917] rounded-xl flex items-center justify-between gap-2 transition-colors group"
+                >
+                  <span className="font-mono text-xs text-[#F4F3EE] group-hover:text-[#F7D917] font-semibold">
+                    {res.label}
+                  </span>
+                  <ExternalLink className="w-3.5 h-3.5 text-[#8E8E93] group-hover:text-[#F7D917] shrink-0" />
+                </a>
               ))}
             </div>
           </section>

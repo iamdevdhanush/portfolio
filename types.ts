@@ -21,9 +21,18 @@ export interface Project {
   longDescription: string;
   icon: ReactNode;
   tags: string[];
-  githubLink: string;
+  githubLink?: string;
   liveLink?: string;
+  demoLink?: string;
   badge?: string;
+  quote?: string;
+  eventMeta?: {
+    event: string;
+    dates: string;
+    venue: string;
+    recognition: string[];
+  };
+  resources?: { label: string; url: string }[];
   highlights: string[];
   images: string[];
   technicalAchievements: string[];

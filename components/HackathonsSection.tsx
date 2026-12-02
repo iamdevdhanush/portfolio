@@ -14,6 +14,14 @@ interface HackathonEntry {
 const HackathonsSection: React.FC = () => {
   const hackathons: HackathonEntry[] = [
     {
+      event: 'NASA Space Apps Challenge 2026 (48-Hr Hackathon)',
+      organization: 'JNNCE, Shivamogga · Nov 14–15, 2026',
+      role: 'ORBITAL — Space Archaeology',
+      result: 'Best Creative Solution · Local Nominee',
+      year: '2026',
+      highlight: true,
+    },
+    {
       event: 'CodeNeura Inter-College Tech-a-Thon',
       organization: 'LBS College, Sagara',
       role: 'Lead Developer',
@@ -68,7 +76,7 @@ const HackathonsSection: React.FC = () => {
             </h2>
           </div>
           <span className="font-mono text-xs text-[#8E8E93]">
-            [ 05 COMPETITIVE CYCLES ]
+            [ 06 COMPETITIVE CYCLES ]
           </span>
         </div>
       </ScrollReveal>

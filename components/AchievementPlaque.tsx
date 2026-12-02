@@ -1,5 +1,5 @@
 import React from 'react';
-import { Trophy, Award, ShieldCheck, Binary, Compass, Activity, Cpu, Lock } from 'lucide-react';
+import { Trophy, Award, ShieldCheck, Binary, Compass, Activity, Cpu, Lock, Orbit } from 'lucide-react';
 import type { AchievementDetail } from '../types';
 
 interface AchievementPlaqueProps {
@@ -18,6 +18,15 @@ interface PlaqueConfig {
 }
 
 const PLAQUE_CONFIGS: Record<string, PlaqueConfig> = {
+  'nasa-space-apps-2026': {
+    serial: 'CIT-2026-NASA-01',
+    domainTag: 'SPACE ARCHAEOLOGY // LOCAL NOMINEE',
+    icon: Trophy,
+    watermark: 'ORBITAL // MOON & MARS',
+    accentClass: 'text-[#F7D917]',
+    stampText: 'JNNCE SHIVAMOGGA // LOCAL NOMINEE',
+    symbolNode: <Orbit className="w-4 h-4 sm:w-5 sm:h-5 text-[#F7D917]" />,
+  },
   'codeneura': {
     serial: 'CIT-2025-CN-01',
     domainTag: 'ALGORITHMIC OPTIMIZATION',

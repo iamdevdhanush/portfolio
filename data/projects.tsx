@@ -1,8 +1,104 @@
 import React from 'react';
-import { BrainCircuit, BarChart3, MessageSquareQuote } from 'lucide-react';
+import { BrainCircuit, BarChart3, MessageSquareQuote, Orbit } from 'lucide-react';
 import type { Project } from '../types';
 
 export const projects: Project[] = [
+  {
+    slug: 'orbital',
+    title: 'ORBITAL',
+    subtitle: 'The Machines Remain. The Stories Live On.',
+    description: 'An interactive digital museum exploring human-made machines and scientific instruments left behind on the Moon and Mars, built for NASA\'s "Abandoned but not Forgotten" challenge.',
+    longDescription: 'ORBITAL is an interactive digital museum exploring human-made machines and scientific instruments left behind on the Moon and Mars. Created during the 48-hour NASA Space Apps Challenge 2026 for the "Abandoned but not Forgotten" challenge, ORBITAL transforms mission histories and scientific records into an immersive space archaeology experience. Visitors explore historic landers, rovers, and instruments through interactive artifact collections, planetary environments, 3D models, curated storytelling, and a virtual museum curator, Dr. Mae Vance.',
+    quote: 'The mission may end. The machine may remain. But its story lives on.',
+    icon: <Orbit className="w-8 h-8 text-[#F7D917]" />,
+    tags: ['React', 'TypeScript', 'Vite', 'Tailwind CSS', 'Three.js', 'React Three Fiber', 'Zustand', 'GSAP', 'Framer Motion'],
+    liveLink: 'https://abandonedbutneverforgotten.vercel.app/svg',
+    demoLink: 'https://drive.google.com/file/d/1CS2hVr8FKGemI6EpseRdxTWcwM3cNK0a/view',
+    badge: 'Best Creative Solution Award · Local Nominee',
+    isFlagship: true,
+    eventMeta: {
+      event: 'NASA Space Apps Challenge 2026 (48-Hour International Hackathon)',
+      dates: 'November 14–15, 2026',
+      venue: 'JNN College of Engineering (JNNCE), Shivamogga, Karnataka, India',
+      recognition: ['Best Creative Solution Award', 'Selected as a Local Nominee'],
+    },
+    resources: [
+      { label: 'NASA Planetary Data System', url: 'https://pds.nasa.gov/' },
+      { label: 'NASA 3D Resources', url: 'https://science.nasa.gov/3d-resources/' },
+      { label: 'Mars Pathfinder Mission Archive', url: 'https://science.nasa.gov/mission/mars-pathfinder/' },
+      { label: 'Apollo Lunar Module 3D Resource', url: 'https://science.nasa.gov/3d-resources/apollo-lunar-module/' },
+    ],
+    images: [
+      '/projects/orbital-hero.png',
+      '/projects/orbital-explore.png',
+    ],
+    highlights: [
+      'Interactive space archaeology museum covering Moon and Mars heritage sites',
+      'Real-time 3D artifact inspection powered by Three.js and React Three Fiber',
+      'Curated storytelling guided by virtual museum curator Dr. Mae Vance',
+      'Incorporated NASA planetary archives, scientific records, historical imagery, and 3D resources'
+    ],
+    technicalAchievements: [
+      'Built an interactive 3D space archaeology experience in React, TypeScript, Three.js, and React Three Fiber',
+      'Choreographed narrative transitions and spatial museum chapters using GSAP and Framer Motion',
+      'Managed planetary destinations, artifact selections, and museum state via Zustand',
+      'Integrated NASA Planetary Data System references, mission histories, and NASA 3D hardware resources'
+    ],
+    problemStatement: 'Humanity has left historic landers, rovers, and scientific instruments across the Moon and Mars, yet their mission records and hardware stories are often dispersed across technical archives rather than experienced as a cohesive, accessible narrative.',
+    challenges: [
+      'Delivering an atmospheric 3D planetary museum and multi-chapter narrative experience within a 48-hour hackathon',
+      'Balancing WebGL 3D hardware rendering with smooth scroll-driven storytelling and responsive layout performance'
+    ],
+    keyFeatures: [
+      'Moon and Mars planetary exhibition destinations',
+      'Interactive 3D spacecraft and rover hardware inspection',
+      'Curated documentary storytelling with virtual curator Dr. Mae Vance',
+      'Scientific artifact records grounded in NASA mission archives'
+    ],
+    architectureFlow: [
+      {
+        step: '01',
+        label: 'Documentary Prologue',
+        tech: 'GSAP / Framer Motion',
+        description: 'Introduces the "Abandoned but not Forgotten" narrative through choreographed typography and story chapters.',
+      },
+      {
+        step: '02',
+        label: 'Planetary Destinations',
+        tech: 'Zustand State',
+        description: 'Transitions visitors between Moon and Mars exhibition worlds with curated heritage site collections.',
+      },
+      {
+        step: '03',
+        label: '3D Hardware Museum',
+        tech: 'Three.js / R3F',
+        description: 'Renders interactive 3D models and orbital maps of historic landers, rovers, and scientific instruments.',
+      },
+      {
+        step: '04',
+        label: 'Curatorial Narration',
+        tech: 'Dr. Mae Vance + NASA PDS',
+        description: 'Pairs scientific mission archives and NASA 3D resources with guided storytelling from virtual curator Dr. Mae Vance.',
+      },
+    ],
+    engineeringDecisions: [
+      {
+        decision: 'React Three Fiber + Zustand for Scene & Archive State',
+        rationale: 'Decouples WebGL 3D canvas updates from documentary UI overlays so camera transitions and artifact selection remain responsive.',
+        tradeOff: 'Requires careful disposal and lazy loading of 3D assets to keep frame rates smooth.',
+      },
+      {
+        decision: 'GSAP + Framer Motion Dual Choreography',
+        rationale: 'Pairs scroll-driven chapter reveals with fluid UI transitions between story mode, 3D orbital map, and artifact dossiers.',
+        tradeOff: 'Requires strict reduced-motion fallbacks and disciplined animation budgets.',
+      },
+    ],
+    outcomeAndLearnings: [
+      'Awarded the Best Creative Solution Award at the NASA Space Apps Challenge 2026 (JNNCE, Shivamogga).',
+      'Selected as a Local Nominee from the 48-hour international hackathon on November 14–15, 2026.',
+      'Demonstrated how scientific planetary archives and 3D web graphics can turn mission telemetry into living cultural history.',
+    ],
+  },
   {
     slug: 'avana-v2',
     title: 'Avana V2',
