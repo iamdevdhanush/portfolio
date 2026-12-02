@@ -39,12 +39,26 @@ export const achievementsData: AchievementDetail[] = [
       'Strong visual storytelling paired with real scientific archives turns technical history into a memorable experience.',
       'Disciplined scope and modular 3D architecture enable ambitious creative builds inside 48-hour sprints.'
     ],
-    eventPhotos: [],
+    eventPhotos: [
+      {
+        url: '/hackathons/nasa-1.jpeg',
+        caption: 'Local Nominee & Best Creative Solution Award — NASA Space Apps Shivamogga (JNNCE)',
+        isPlaceholder: false,
+        objectPosition: '50% 25%'
+      },
+      {
+        url: '/hackathons/nasa-2.jpeg',
+        caption: 'NASA Space Apps Challenge 2026 Cohort & Mentors at JNNCE Auditorium, Shivamogga',
+        isPlaceholder: false,
+        objectPosition: '50% 45%'
+      }
+    ],
     personalPhotos: [
       {
-        url: '/projects/orbital-hero.png',
+        url: '/hackathons/nasa-1.jpeg',
         caption: 'ORBITAL — NASA Space Apps Challenge 2026 Local Nominee',
-        isPlaceholder: false
+        isPlaceholder: false,
+        objectPosition: '50% 25%'
       }
     ]
   },
@@ -85,12 +99,38 @@ export const achievementsData: AchievementDetail[] = [
       'Strong fundamentals in data structures are critical under time pressure.',
       'Writing test cases before submitting prevents subtle off-by-one errors.'
     ],
-    eventPhotos: [],
+    eventPhotos: [
+      {
+        url: '/hackathons/sagara-1.jpeg',
+        caption: '1st Place Trophy & Certificate of Achievement — CodeNeura, LBS College Sagara',
+        isPlaceholder: false,
+        objectPosition: '50% 20%'
+      },
+      {
+        url: '/hackathons/sagara-2.jpeg',
+        caption: 'Winning Team outside LBS College of Arts, Science & Commerce, Sagara',
+        isPlaceholder: false,
+        objectPosition: '50% 42%'
+      },
+      {
+        url: '/hackathons/sagara-4.jpeg',
+        caption: 'Team with 1st Place Trophy & Certificates — CodeNeura Tech-a-Thon',
+        isPlaceholder: false,
+        objectPosition: '50% 28%'
+      },
+      {
+        url: '/hackathons/sagara-3.jpeg',
+        caption: 'Dhanush D Prabhu — 1st Place Winner, CodeNeura Inter-College Tech-a-Thon',
+        isPlaceholder: false,
+        objectPosition: '50% 20%'
+      }
+    ],
     personalPhotos: [
       {
-        url: '/profile.jpg',
+        url: '/hackathons/sagara-1.jpeg',
         caption: 'Dhanush D Prabhu — 1st Place, CodeNeura',
-        isPlaceholder: false
+        isPlaceholder: false,
+        objectPosition: '50% 20%'
       }
     ]
   },
@@ -179,12 +219,37 @@ export const achievementsData: AchievementDetail[] = [
       'Ruthless feature prioritization is essential when shipping within 24 hours.',
       'Simple, dependable architectures beat overly complex ones during live evaluations.'
     ],
-    eventPhotos: [],
+    eventPhotos: [
+      {
+        url: '/hackathons/gmit-3.jpeg',
+        caption: 'Runner-Up Trophy — State Level Hackathon at GMIT Davangere',
+        isPlaceholder: false,
+        objectPosition: '50% 62%'
+      },
+      {
+        url: '/hackathons/gmit-2.jpeg',
+        caption: '24-Hour Engineering Sprint — Building Little Heartbeat at GMIT Davangere',
+        isPlaceholder: false,
+        objectPosition: '50% 52%'
+      },
+      {
+        url: '/hackathons/gmit-1.jpeg',
+        caption: 'Award Ceremony & Competition Moments — Archival Collage',
+        isPlaceholder: false,
+        objectPosition: '50% 50%'
+      }
+    ],
+    eventVideo: {
+      url: '/hackathons/gmit.mp4',
+      poster: '/hackathons/gmit-3.jpeg',
+      caption: 'GMIT Davangere — Hackathon Video Highlight'
+    },
     personalPhotos: [
       {
-        url: '/profile.jpg',
+        url: '/hackathons/gmit-3.jpeg',
         caption: 'Dhanush D Prabhu — Team Lead for Little Heartbeat',
-        isPlaceholder: false
+        isPlaceholder: false,
+        objectPosition: '50% 62%'
       }
     ]
   },

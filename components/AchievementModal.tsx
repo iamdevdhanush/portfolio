@@ -1,7 +1,9 @@
-import React, { useEffect } from 'react';
-import { X, Trophy, Award, MapPin, Calendar, CheckCircle2, ArrowLeft, ShieldCheck, FileCheck } from 'lucide-react';
+import React, { useEffect, useState } from 'react';
+import { X, Trophy, Award, MapPin, Calendar, CheckCircle2, ArrowLeft, ShieldCheck, FileCheck, Maximize2 } from 'lucide-react';
 import { achievementsData } from '../data/achievements';
 import AchievementPlaque from './AchievementPlaque';
+import EditorialVideoPlayer from './EditorialVideoPlayer';
+import MediaLightbox from './MediaLightbox';
 import type { AchievementDetail } from '../types';
 
 interface AchievementModalProps {
@@ -10,11 +12,14 @@ interface AchievementModalProps {
 }
 
 const AchievementModal: React.FC<AchievementModalProps> = ({ achievement, onClose }) => {
+  const [lightboxIndex, setLightboxIndex] = useState<number | null>(null);
+
   useEffect(() => {
     if (!achievement) return;
+    setLightboxIndex(null);
 
     const handleKeyDown = (e: KeyboardEvent) => {
-      if (e.key === 'Escape') onClose();
+      if (e.key === 'Escape' && lightboxIndex === null) onClose();
     };
 
     document.body.style.overflow = 'hidden';
@@ -24,7 +29,7 @@ const AchievementModal: React.FC<AchievementModalProps> = ({ achievement, onClos
       document.body.style.overflow = '';
       window.removeEventListener('keydown', handleKeyDown);
     };
-  }, [achievement, onClose]);
+  }, [achievement, onClose, lightboxIndex]);
 
   if (!achievement) return null;
 
@@ -150,21 +155,94 @@ const AchievementModal: React.FC<AchievementModalProps> = ({ achievement, onClos
           </div>
 
           {/* ============================================================ */}
-          {/* 2. ARCHIVAL CITATION PLATE & VISUAL DOSSIER                  */}
+          {/* 2. EDITORIAL PHOTOGRAPHY / VIDEO OR ARCHIVAL CITATION PLATE  */}
           {/* ============================================================ */}
-          <div className="relative space-y-2">
-            <div className="p-1.5 sm:p-2 bg-[#050505] border border-[#1E1E22] rounded-xl">
-              <AchievementPlaque achievement={achievement} variant="modal" />
-            </div>
+          {achievement.eventPhotos && achievement.eventPhotos.length > 0 ? (
+            <div className="relative space-y-3">
+              {/* Asymmetric Editorial Media Grid */}
+              <div className={`grid grid-cols-1 ${achievement.eventPhotos.length > 1 || achievement.eventVideo ? 'md:grid-cols-12' : ''} gap-3 sm:gap-4`}>
+                {/* Lead Photograph */}
+                <button
+                  type="button"
+                  onClick={() => setLightboxIndex(0)}
+                  className={`${
+                    achievement.eventPhotos.length > 1 || achievement.eventVideo ? 'md:col-span-7' : 'w-full'
+                  } relative aspect-[16/10] rounded-xl overflow-hidden border border-[#27272A] bg-[#050505] group text-left cursor-pointer`}
+                >
+                  <img
+                    src={achievement.eventPhotos[0].url}
+                    alt={achievement.eventPhotos[0].caption}
+                    loading="lazy"
+                    className="w-full h-full object-cover group-hover:scale-[1.03] transition-transform duration-500"
+                    style={{ objectPosition: achievement.eventPhotos[0].objectPosition || '50% 30%' }}
+                  />
+                  <div className="absolute inset-0 bg-gradient-to-t from-[#050505]/85 via-transparent to-transparent pointer-events-none" />
+                  <span className="absolute top-3 right-3 w-8 h-8 rounded-full bg-[#050505]/80 border border-[#27272A] flex items-center justify-center text-[#F7D917] opacity-0 group-hover:opacity-100 transition-opacity">
+                    <Maximize2 className="w-3.5 h-3.5" />
+                  </span>
+                  <div className="absolute bottom-3 left-3 right-3 flex items-end justify-between gap-2 font-mono text-[10px] text-[#F4F3EE]">
+                    <span className="line-clamp-1">{achievement.eventPhotos[0].caption}</span>
+                    <span className="text-[#F7D917] font-bold shrink-0">FIG 01</span>
+                  </div>
+                </button>
 
-            {/* Archival Figure Caption & Verification Transparency Stamp */}
-            <div className="flex flex-wrap items-center justify-between gap-1.5 px-1 font-mono text-[10px] sm:text-[11px] text-[#8E8E93]">
-              <span>FIG 1.0 // OFFICIAL CITATION DOCKET & RECORD</span>
-              <span className="text-[#F7D917] font-semibold">
-                ✦ PHYSICAL CREDENTIAL ARCHIVED AT SHIMOGA
-              </span>
+                {/* Secondary Column: Video (if GMIT) + Remaining Photos */}
+                {(achievement.eventPhotos.length > 1 || achievement.eventVideo) && (
+                  <div className="md:col-span-5 grid grid-cols-2 md:grid-cols-1 gap-3">
+                    {achievement.eventVideo && (
+                      <EditorialVideoPlayer
+                        src={achievement.eventVideo.url}
+                        poster={achievement.eventVideo.poster}
+                        caption={achievement.eventVideo.caption}
+                        className="col-span-2 md:col-span-1 aspect-[16/10]"
+                      />
+                    )}
+                    {achievement.eventPhotos.slice(1).map((photo, idx) => (
+                      <button
+                        key={photo.url}
+                        type="button"
+                        onClick={() => setLightboxIndex(idx + 1)}
+                        className="relative aspect-[16/10] rounded-xl overflow-hidden border border-[#27272A] bg-[#050505] group text-left cursor-pointer"
+                      >
+                        <img
+                          src={photo.url}
+                          alt={photo.caption}
+                          loading="lazy"
+                          className="w-full h-full object-cover group-hover:scale-[1.03] transition-transform duration-500"
+                          style={{ objectPosition: photo.objectPosition || '50% 30%' }}
+                        />
+                        <div className="absolute inset-0 bg-gradient-to-t from-[#050505]/80 via-transparent to-transparent pointer-events-none" />
+                        <span className="absolute bottom-2 left-2.5 right-2.5 flex items-center justify-between font-mono text-[9px] sm:text-[10px] text-[#F4F3EE]">
+                          <span className="truncate max-w-[75%]">{photo.caption}</span>
+                          <span className="text-[#F7D917] font-bold">0{idx + 2}</span>
+                        </span>
+                      </button>
+                    ))}
+                  </div>
+                )}
+              </div>
+
+              <div className="flex flex-wrap items-center justify-between gap-1.5 px-1 font-mono text-[10px] sm:text-[11px] text-[#8E8E93]">
+                <span>OFFICIAL EVENT PHOTOGRAPHY // CLICK ANY FRAME TO EXPAND</span>
+                <span className="text-[#F7D917] font-semibold">
+                  ✦ {achievement.eventPhotos.length} VERIFIED ARTIFACT{achievement.eventPhotos.length > 1 ? 'S' : ''}
+                </span>
+              </div>
             </div>
-          </div>
+          ) : (
+            <div className="relative space-y-2">
+              <div className="p-1.5 sm:p-2 bg-[#050505] border border-[#1E1E22] rounded-xl">
+                <AchievementPlaque achievement={achievement} variant="modal" />
+              </div>
+
+              <div className="flex flex-wrap items-center justify-between gap-1.5 px-1 font-mono text-[10px] sm:text-[11px] text-[#8E8E93]">
+                <span>FIG 1.0 // OFFICIAL CITATION DOCKET & RECORD</span>
+                <span className="text-[#F7D917] font-semibold">
+                  ✦ PHYSICAL CREDENTIAL ARCHIVED AT SHIMOGA
+                </span>
+              </div>
+            </div>
+          )}
 
           {/* ============================================================ */}
           {/* 3. VERIFIED AWARD RECORD (MUSEUM SPECIFICATION PANEL)         */}
@@ -394,6 +472,16 @@ const AchievementModal: React.FC<AchievementModalProps> = ({ achievement, onClos
         </div>
 
       </div>
+
+      {/* Fullscreen Photo Lightbox */}
+      <MediaLightbox
+        photos={achievement.eventPhotos || []}
+        currentIndex={lightboxIndex}
+        title={achievement.eventName}
+        subtitle={achievement.date}
+        onClose={() => setLightboxIndex(null)}
+        onChangeIndex={setLightboxIndex}
+      />
     </div>
   );
 };

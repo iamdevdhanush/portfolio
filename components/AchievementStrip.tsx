@@ -54,6 +54,7 @@ const AchievementStrip: React.FC = () => {
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-6">
           {achievementsData.map((item, idx) => {
             const shortDesc = conciseDescriptions[item.id] || item.subtitle;
+            const leadPhoto = item.eventPhotos?.[0];
 
             return (
               <ScrollReveal key={item.id} delay={idx * 50} direction="up" distance={18} duration={550}>
@@ -71,9 +72,30 @@ const AchievementStrip: React.FC = () => {
                   className="group h-full bg-[#0C0C0E] border border-[#1E1E22] hover:border-[#F7D917] rounded-2xl p-4 sm:p-5 flex flex-col justify-between transition-all duration-300 cursor-pointer focus:outline-none focus:ring-2 focus:ring-[#F7D917] hover:-translate-y-1"
                 >
                   <div>
-                    {/* Consistent Aspect Ratio Archival Plaque */}
+                    {/* Consistent Aspect Ratio Visual Banner (Real Event Photo or Archival Plaque) */}
                     <div className="mb-3.5 sm:mb-4">
-                      <AchievementPlaque achievement={item} variant="card" />
+                      {leadPhoto && leadPhoto.url ? (
+                        <div className="relative w-full aspect-[16/10] rounded-lg overflow-hidden border border-[#27272A] bg-[#050505]">
+                          <img
+                            src={leadPhoto.url}
+                            alt={leadPhoto.caption}
+                            width="480"
+                            height="300"
+                            loading="lazy"
+                            className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+                            style={{ objectPosition: leadPhoto.objectPosition || '50% 30%' }}
+                          />
+                          <div className="absolute inset-0 bg-gradient-to-t from-[#050505]/85 via-transparent to-transparent pointer-events-none" />
+                          <div className="absolute bottom-2 left-2.5 right-2.5 flex items-center justify-between font-mono text-[10px] text-[#F4F3EE]">
+                            <span className="truncate max-w-[65%]">{item.organization}</span>
+                            <span className="px-2 py-0.5 rounded-full bg-[#050505]/80 border border-[#27272A] text-[#F7D917] font-bold">
+                              0{item.eventPhotos.length} {item.eventVideo ? '+ VIDEO' : 'PHOTOS'}
+                            </span>
+                          </div>
+                        </div>
+                      ) : (
+                        <AchievementPlaque achievement={item} variant="card" />
+                      )}
                     </div>
 
                     {/* Meta: Award & Year */}

@@ -54,6 +54,13 @@ export interface AchievementPhoto {
   url: string;
   caption: string;
   isPlaceholder?: boolean;
+  objectPosition?: string;
+}
+
+export interface AchievementVideo {
+  url: string;
+  poster: string;
+  caption: string;
 }
 
 export interface AchievementDetail {
@@ -77,6 +84,7 @@ export interface AchievementDetail {
   keyTakeaways: string[];
   eventPhotos: AchievementPhoto[];
   personalPhotos: AchievementPhoto[];
+  eventVideo?: AchievementVideo;
   badge?: string;
   rank?: string;
   highlightStat?: string;

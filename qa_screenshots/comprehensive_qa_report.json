@@ -13,28 +13,21 @@
         "docW": 320,
         "bodyW": 320,
         "hasHorizontalOverflow": false,
-        "offenderCount": 5,
+        "offenderCount": 2,
         "topOffenders": [
-          {
-            "tag": "SPAN",
-            "id": "",
-            "className": "font-mono text-[42px] sm:text-[72px] font-black up",
-            "right": 482,
-            "width": 645
-          },
-          {
-            "tag": "SPAN",
-            "id": "",
-            "className": "font-mono text-[42px] sm:text-[72px] font-black up",
-            "right": 482,
-            "width": 645
-          },
           {
             "tag": "SPAN",
             "id": "",
             "className": "font-mono text-[42px] sm:text-[72px] font-black up",
             "right": 526,
             "width": 732
+          },
+          {
+            "tag": "SPAN",
+            "id": "",
+            "className": "font-mono text-[42px] sm:text-[72px] font-black up",
+            "right": 540,
+            "width": 761
           }
         ]
       },
@@ -70,7 +63,7 @@
         },
         {
           "id": "hackathons",
-          "height": 1129,
+          "height": 3200,
           "fitsWidth": true
         },
         {
@@ -101,28 +94,21 @@
         "docW": 360,
         "bodyW": 360,
         "hasHorizontalOverflow": false,
-        "offenderCount": 5,
+        "offenderCount": 2,
         "topOffenders": [
-          {
-            "tag": "SPAN",
-            "id": "",
-            "className": "font-mono text-[42px] sm:text-[72px] font-black up",
-            "right": 502,
-            "width": 645
-          },
-          {
-            "tag": "SPAN",
-            "id": "",
-            "className": "font-mono text-[42px] sm:text-[72px] font-black up",
-            "right": 502,
-            "width": 645
-          },
           {
             "tag": "SPAN",
             "id": "",
             "className": "font-mono text-[42px] sm:text-[72px] font-black up",
             "right": 546,
             "width": 732
+          },
+          {
+            "tag": "SPAN",
+            "id": "",
+            "className": "font-mono text-[42px] sm:text-[72px] font-black up",
+            "right": 560,
+            "width": 761
           }
         ]
       },
@@ -158,7 +144,7 @@
         },
         {
           "id": "hackathons",
-          "height": 1063,
+          "height": 3266,
           "fitsWidth": true
         },
         {
@@ -189,28 +175,21 @@
         "docW": 375,
         "bodyW": 375,
         "hasHorizontalOverflow": false,
-        "offenderCount": 5,
+        "offenderCount": 2,
         "topOffenders": [
-          {
-            "tag": "SPAN",
-            "id": "",
-            "className": "font-mono text-[42px] sm:text-[72px] font-black up",
-            "right": 510,
-            "width": 645
-          },
-          {
-            "tag": "SPAN",
-            "id": "",
-            "className": "font-mono text-[42px] sm:text-[72px] font-black up",
-            "right": 510,
-            "width": 645
-          },
           {
             "tag": "SPAN",
             "id": "",
             "className": "font-mono text-[42px] sm:text-[72px] font-black up",
             "right": 553,
             "width": 732
+          },
+          {
+            "tag": "SPAN",
+            "id": "",
+            "className": "font-mono text-[42px] sm:text-[72px] font-black up",
+            "right": 568,
+            "width": 761
           }
         ]
       },
@@ -246,7 +225,7 @@
         },
         {
           "id": "hackathons",
-          "height": 1063,
+          "height": 3290,
           "fitsWidth": true
         },
         {
@@ -277,28 +256,21 @@
         "docW": 390,
         "bodyW": 390,
         "hasHorizontalOverflow": false,
-        "offenderCount": 5,
+        "offenderCount": 2,
         "topOffenders": [
-          {
-            "tag": "SPAN",
-            "id": "",
-            "className": "font-mono text-[42px] sm:text-[72px] font-black up",
-            "right": 517,
-            "width": 645
-          },
-          {
-            "tag": "SPAN",
-            "id": "",
-            "className": "font-mono text-[42px] sm:text-[72px] font-black up",
-            "right": 517,
-            "width": 645
-          },
           {
             "tag": "SPAN",
             "id": "",
             "className": "font-mono text-[42px] sm:text-[72px] font-black up",
             "right": 561,
             "width": 732
+          },
+          {
+            "tag": "SPAN",
+            "id": "",
+            "className": "font-mono text-[42px] sm:text-[72px] font-black up",
+            "right": 575,
+            "width": 761
           }
         ]
       },
@@ -334,7 +306,7 @@
         },
         {
           "id": "hackathons",
-          "height": 1026,
+          "height": 3305,
           "fitsWidth": true
         },
         {
@@ -365,28 +337,21 @@
         "docW": 414,
         "bodyW": 414,
         "hasHorizontalOverflow": false,
-        "offenderCount": 5,
+        "offenderCount": 2,
         "topOffenders": [
-          {
-            "tag": "SPAN",
-            "id": "",
-            "className": "font-mono text-[42px] sm:text-[72px] font-black up",
-            "right": 529,
-            "width": 645
-          },
-          {
-            "tag": "SPAN",
-            "id": "",
-            "className": "font-mono text-[42px] sm:text-[72px] font-black up",
-            "right": 529,
-            "width": 645
-          },
           {
             "tag": "SPAN",
             "id": "",
             "className": "font-mono text-[42px] sm:text-[72px] font-black up",
             "right": 573,
             "width": 732
+          },
+          {
+            "tag": "SPAN",
+            "id": "",
+            "className": "font-mono text-[42px] sm:text-[72px] font-black up",
+            "right": 587,
+            "width": 761
           }
         ]
       },
@@ -422,7 +387,7 @@
         },
         {
           "id": "hackathons",
-          "height": 1026,
+          "height": 3425,
           "fitsWidth": true
         },
         {
@@ -453,28 +418,21 @@
         "docW": 430,
         "bodyW": 430,
         "hasHorizontalOverflow": false,
-        "offenderCount": 5,
+        "offenderCount": 2,
         "topOffenders": [
-          {
-            "tag": "SPAN",
-            "id": "",
-            "className": "font-mono text-[42px] sm:text-[72px] font-black up",
-            "right": 537,
-            "width": 645
-          },
-          {
-            "tag": "SPAN",
-            "id": "",
-            "className": "font-mono text-[42px] sm:text-[72px] font-black up",
-            "right": 537,
-            "width": 645
-          },
           {
             "tag": "SPAN",
             "id": "",
             "className": "font-mono text-[42px] sm:text-[72px] font-black up",
             "right": 581,
             "width": 732
+          },
+          {
+            "tag": "SPAN",
+            "id": "",
+            "className": "font-mono text-[42px] sm:text-[72px] font-black up",
+            "right": 595,
+            "width": 761
           }
         ]
       },
@@ -510,7 +468,7 @@
         },
         {
           "id": "hackathons",
-          "height": 1026,
+          "height": 3505,
           "fitsWidth": true
         },
         {
@@ -541,15 +499,8 @@
         "docW": 762,
         "bodyW": 762,
         "hasHorizontalOverflow": false,
-        "offenderCount": 4,
+        "offenderCount": 2,
         "topOffenders": [
-          {
-            "tag": "SPAN",
-            "id": "",
-            "className": "font-mono text-[42px] sm:text-[72px] font-black up",
-            "right": 1116,
-            "width": 1109
-          },
           {
             "tag": "SPAN",
             "id": "",
@@ -561,8 +512,8 @@
             "tag": "SPAN",
             "id": "",
             "className": "font-mono text-[42px] sm:text-[72px] font-black up",
-            "right": 1116,
-            "width": 1109
+            "right": 854,
+            "width": 1308
           }
         ]
       },
@@ -598,7 +549,7 @@
         },
         {
           "id": "hackathons",
-          "height": 817,
+          "height": 2604,
           "fitsWidth": true
         },
         {
@@ -629,7 +580,7 @@
         "docW": 1018,
         "bodyW": 1018,
         "hasHorizontalOverflow": false,
-        "offenderCount": 7,
+        "offenderCount": 6,
         "topOffenders": [
           {
             "tag": "DIV",
@@ -649,8 +600,8 @@
             "tag": "SPAN",
             "id": "",
             "className": "font-mono text-[42px] sm:text-[72px] font-black up",
-            "right": 1063,
-            "width": 1109
+            "right": 1464,
+            "width": 1258
           }
         ]
       },
@@ -686,7 +637,7 @@
         },
         {
           "id": "hackathons",
-          "height": 745,
+          "height": 2943,
           "fitsWidth": true
         },
         {
@@ -774,7 +725,7 @@
         },
         {
           "id": "hackathons",
-          "height": 745,
+          "height": 3184,
           "fitsWidth": true
         },
         {
@@ -848,7 +799,7 @@
         },
         {
           "id": "hackathons",
-          "height": 745,
+          "height": 3184,
           "fitsWidth": true
         },
         {
@@ -887,8 +838,8 @@
     "containerWidth": 384,
     "winW": 390,
     "fitsInside": true,
-    "hasPlaque": true,
-    "hasUnrelatedPhoto": false
+    "hasPlaque": false,
+    "hasUnrelatedPhoto": true
   },
   "modalDesktopState": {
     "hasDialog": true,
