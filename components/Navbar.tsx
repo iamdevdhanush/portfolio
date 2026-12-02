@@ -1,5 +1,6 @@
-import React, { useState, useEffect } from 'react';
+import React, { useState, useEffect, useRef } from 'react';
 import { ArrowUpRight, FileText } from 'lucide-react';
+import { gsap, prefersReducedMotion } from '../utils/gsapMotion';
 
 interface NavbarProps {
   activeSection: string;
@@ -18,17 +19,75 @@ const navItems = [
 
 const Navbar: React.FC<NavbarProps> = ({ activeSection, onNavigate }) => {
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
+  const [isDrawerMounted, setIsDrawerMounted] = useState(false);
+  const drawerRef = useRef<HTMLDivElement | null>(null);
 
-  // Prevent background scrolling while mobile navigation is open
+  // Sync mount state and GSAP open/close transitions
   useEffect(() => {
     if (isMobileMenuOpen) {
+      setIsDrawerMounted(true);
       document.body.style.overflow = 'hidden';
-    } else {
+    } else if (isDrawerMounted) {
       document.body.style.overflow = '';
+      const drawer = drawerRef.current;
+      if (!drawer || prefersReducedMotion()) {
+        setIsDrawerMounted(false);
+        return;
+      }
+      const ctx = gsap.context(() => {
+        gsap.to('.mobile-nav-item', {
+          opacity: 0,
+          y: -10,
+          duration: 0.16,
+          stagger: 0.02,
+          ease: 'power2.in',
+        });
+        gsap.to(drawer, {
+          opacity: 0,
+          y: -16,
+          duration: 0.24,
+          delay: 0.08,
+          ease: 'power2.in',
+          onComplete: () => setIsDrawerMounted(false),
+        });
+      }, drawerRef);
+      return () => ctx.revert();
     }
     return () => {
       document.body.style.overflow = '';
     };
+  }, [isMobileMenuOpen, isDrawerMounted]);
+
+  // Animate drawer in when mounted
+  useEffect(() => {
+    if (!isDrawerMounted || !isMobileMenuOpen) return;
+    const drawer = drawerRef.current;
+    if (!drawer || prefersReducedMotion()) return;
+
+    const ctx = gsap.context(() => {
+      gsap.fromTo(
+        drawer,
+        { opacity: 0, y: -12 },
+        { opacity: 1, y: 0, duration: 0.32, ease: 'power3.out' }
+      );
+      gsap.fromTo(
+        '.mobile-nav-item',
+        { opacity: 0, x: -18 },
+        { opacity: 1, x: 0, duration: 0.36, stagger: 0.04, delay: 0.08, ease: 'power3.out' }
+      );
+    }, drawerRef);
+
+    return () => ctx.revert();
+  }, [isDrawerMounted, isMobileMenuOpen]);
+
+  // Escape key closes mobile drawer
+  useEffect(() => {
+    if (!isMobileMenuOpen) return;
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') setIsMobileMenuOpen(false);
+    };
+    window.addEventListener('keydown', onKey);
+    return () => window.removeEventListener('keydown', onKey);
   }, [isMobileMenuOpen]);
 
   const handleNavClick = (e: React.MouseEvent<HTMLAnchorElement>, id: string) => {
@@ -49,7 +108,7 @@ const Navbar: React.FC<NavbarProps> = ({ activeSection, onNavigate }) => {
   return (
     <>
       {/* Obsidian Studio Navigation Flush at Top */}
-      <header className="fixed top-0 left-0 right-0 z-50 bg-[#050505]/90 backdrop-blur-md border-b border-[#1E1E22] px-4 sm:px-8 lg:px-10 py-3 sm:py-3.5 transition-all duration-300">
+      <header className="fixed top-0 left-0 right-0 z-50 bg-[#050505]/92 backdrop-blur-md border-b border-[#1E1E22] px-4 sm:px-8 lg:px-10 py-3 sm:py-3.5 transition-all duration-300">
         <div className="max-w-6xl mx-auto flex items-center justify-between">
           
           {/* Brand Mark */}
@@ -87,8 +146,8 @@ const Navbar: React.FC<NavbarProps> = ({ activeSection, onNavigate }) => {
                 >
                   <span>{item.label}</span>
                   <span
-                    className={`absolute -bottom-1 left-0 right-0 h-[2px] bg-[#F7D917] transition-all duration-300 ${
-                      isActive ? 'opacity-100 scale-x-100' : 'opacity-0 scale-x-0'
+                    className={`absolute -bottom-1 left-0 right-0 h-[2px] bg-[#F7D917] origin-left transition-transform duration-300 ease-out ${
+                      isActive ? 'scale-x-100 opacity-100' : 'scale-x-0 opacity-0'
                     }`}
                   />
                 </a>
@@ -137,10 +196,13 @@ const Navbar: React.FC<NavbarProps> = ({ activeSection, onNavigate }) => {
       </header>
 
       {/* Mobile Obsidian Editorial Navigation Drawer */}
-      {isMobileMenuOpen && (
-        <div className="fixed inset-0 z-40 bg-[#050505] pt-20 px-6 sm:px-8 md:hidden animate-modal-backdrop flex flex-col justify-between pb-8 overflow-y-auto">
-          <div className="flex flex-col gap-2 sm:gap-3">
-            <span className="font-mono text-[11px] uppercase tracking-widest text-[#8E8E93] pb-2 border-b border-[#1E1E22]">
+      {isDrawerMounted && (
+        <div
+          ref={drawerRef}
+          className="fixed inset-0 z-40 bg-[#050505] pt-20 px-6 sm:px-8 md:hidden flex flex-col justify-between pb-8 overflow-y-auto"
+        >
+          <div className="flex flex-col gap-1.5 sm:gap-2.5">
+            <span className="mobile-nav-item font-mono text-[11px] uppercase tracking-widest text-[#8E8E93] pb-2 border-b border-[#1E1E22]">
               Table of Contents
             </span>
 
@@ -151,14 +213,16 @@ const Navbar: React.FC<NavbarProps> = ({ activeSection, onNavigate }) => {
                   key={item.id}
                   href={`#${item.id}`}
                   onClick={(e) => handleNavClick(e, item.id)}
-                  style={{ animationDelay: `${idx * 30}ms` }}
-                  className={`flex items-center justify-between text-2xl sm:text-3xl font-serif py-2.5 transition-all duration-200 border-b border-[#1E1E22] cursor-pointer min-h-[44px] ${
+                  className={`mobile-nav-item flex items-center justify-between text-2xl sm:text-3xl font-serif py-2.5 transition-colors duration-200 border-b border-[#1E1E22] cursor-pointer min-h-[44px] ${
                     isActive
                       ? 'text-[#F7D917] font-bold'
                       : 'text-[#F4F3EE] hover:text-[#F7D917]'
                   }`}
                 >
-                  <span>{item.label}</span>
+                  <span className="flex items-baseline gap-3">
+                    <span className="font-mono text-[11px] text-[#8E8E93]">0{idx + 1}</span>
+                    <span>{item.label}</span>
+                  </span>
                   {isActive ? (
                     <span className="w-2.5 h-2.5 rounded-full bg-[#F7D917]" />
                   ) : (
@@ -171,14 +235,14 @@ const Navbar: React.FC<NavbarProps> = ({ activeSection, onNavigate }) => {
             <a
               href="/Dhanush_D_Prabhu_Resume.pdf"
               onClick={handleResumeClick}
-              className="mt-4 px-5 py-3 rounded-full bg-[#F7D917] text-[#050505] hover:bg-[#FF3B1D] hover:text-[#F4F3EE] font-mono text-xs uppercase tracking-wider font-bold flex items-center justify-center gap-2 cursor-pointer shadow-sm min-h-[44px] transition-colors"
+              className="mobile-nav-item mt-4 px-5 py-3 rounded-full bg-[#F7D917] text-[#050505] hover:bg-[#FF3B1D] hover:text-[#F4F3EE] font-mono text-xs uppercase tracking-wider font-bold flex items-center justify-center gap-2 cursor-pointer shadow-sm min-h-[44px] transition-colors"
             >
               <FileText className="w-4 h-4" />
               <span>Download Resume (PDF)</span>
             </a>
           </div>
 
-          <div className="pt-4 border-t border-[#1E1E22] text-xs font-mono text-[#8E8E93] flex justify-between items-center">
+          <div className="mobile-nav-item pt-4 border-t border-[#1E1E22] text-xs font-mono text-[#8E8E93] flex justify-between items-center">
             <span>DHANUSH D PRABHU</span>
             <span className="text-[#F7D917]">SHIMOGA, INDIA</span>
           </div>

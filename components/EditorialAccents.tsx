@@ -20,7 +20,7 @@ export const EditorialStarburst: React.FC<StarburstProps> = ({
 
     const ctx = gsap.context(() => {
       gsap.to(el, {
-        rotation: 90,
+        rotation: 65,
         ease: 'none',
         scrollTrigger: {
           trigger: el,
@@ -34,7 +34,6 @@ export const EditorialStarburst: React.FC<StarburstProps> = ({
     return () => ctx.revert();
   }, []);
 
-  // 16-point sharp editorial starburst
   const points: string[] = [];
   const cx = 50;
   const cy = 50;
@@ -111,13 +110,35 @@ export const CircularTextRing: React.FC<CircularTextRingProps> = ({
   size = 108,
   className = '',
 }) => {
+  const svgRef = useRef<SVGSVGElement | null>(null);
+
+  useEffect(() => {
+    const el = svgRef.current;
+    if (!el || prefersReducedMotion()) return;
+
+    const ctx = gsap.context(() => {
+      gsap.to(el, {
+        rotation: 90,
+        ease: 'none',
+        scrollTrigger: {
+          trigger: el,
+          start: 'top bottom',
+          end: 'bottom top',
+          scrub: 0.9,
+        },
+      });
+    }, svgRef);
+
+    return () => ctx.revert();
+  }, []);
+
   return (
     <div
       className={`relative inline-flex items-center justify-center pointer-events-none select-none ${className}`}
       style={{ width: size, height: size }}
       aria-hidden="true"
     >
-      <svg viewBox="0 0 120 120" className="w-full h-full animate-spin-slow">
+      <svg ref={svgRef} viewBox="0 0 120 120" className="w-full h-full">
         <defs>
           <path
             id="circleTextPath"
@@ -132,4 +153,3 @@ export const CircularTextRing: React.FC<CircularTextRingProps> = ({
     </div>
   );
 };
-

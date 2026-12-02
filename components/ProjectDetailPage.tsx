@@ -1,7 +1,8 @@
-import React, { useMemo } from 'react';
+import React, { useEffect, useMemo, useRef } from 'react';
 import { Link } from 'react-router-dom';
 import { Github, ExternalLink, ArrowLeft, ArrowRight, CheckCircle2, Layers, Cpu, ShieldCheck, Trophy, GitCommit } from 'lucide-react';
 import SocialButton from './SocialButton';
+import { gsap, prefersReducedMotion } from '../utils/gsapMotion';
 import type { Project } from '../types';
 
 interface ProjectDetailPageProps {
@@ -10,6 +11,30 @@ interface ProjectDetailPageProps {
 }
 
 const ProjectDetailPage: React.FC<ProjectDetailPageProps> = ({ project, allProjects }) => {
+  const pageRef = useRef<HTMLDivElement | null>(null);
+
+  useEffect(() => {
+    const el = pageRef.current;
+    if (!el || prefersReducedMotion()) return;
+
+    const ctx = gsap.context(() => {
+      gsap.fromTo(
+        '.case-study-reveal',
+        { opacity: 0, y: 20 },
+        {
+          opacity: 1,
+          y: 0,
+          duration: 0.55,
+          stagger: 0.08,
+          ease: 'power3.out',
+          clearProps: 'transform',
+        }
+      );
+    }, pageRef);
+
+    return () => ctx.revert();
+  }, [project.slug]);
+
   const relatedProjects = useMemo(() => {
     if (!allProjects) return [];
     return allProjects
@@ -21,7 +46,7 @@ const ProjectDetailPage: React.FC<ProjectDetailPageProps> = ({ project, allProje
   }, [project, allProjects]);
 
   return (
-    <div className="max-w-5xl mx-auto px-4 sm:px-8 pt-20 sm:pt-28 md:pt-36 pb-16 sm:pb-24 relative z-10 animate-fade-in text-[#F4F3EE]">
+    <div ref={pageRef} className="max-w-5xl mx-auto px-4 sm:px-8 pt-20 sm:pt-28 md:pt-36 pb-16 sm:pb-24 relative z-10 text-[#F4F3EE]">
 
       {/* Back button */}
       <Link
@@ -42,7 +67,7 @@ const ProjectDetailPage: React.FC<ProjectDetailPageProps> = ({ project, allProje
       </nav>
 
       {/* Hero Header Spread */}
-      <div className="border-b border-[#1E1E22] pb-6 sm:pb-10 mb-8 sm:mb-12">
+      <div className="case-study-reveal border-b border-[#1E1E22] pb-6 sm:pb-10 mb-8 sm:mb-12">
         <div className="flex flex-col md:flex-row md:items-start justify-between gap-4 sm:gap-6 mb-5 sm:mb-6">
           <div className="space-y-2">
             {project.badge && (
@@ -104,7 +129,7 @@ const ProjectDetailPage: React.FC<ProjectDetailPageProps> = ({ project, allProje
       <div className="space-y-6 sm:space-y-10 md:space-y-12">
 
         {/* 01 — Project Overview */}
-        <section className="bg-[#0C0C0E] border border-[#1E1E22] rounded-2xl p-5 sm:p-8 md:p-10 space-y-3 sm:space-y-4">
+        <section className="case-study-reveal bg-[#0C0C0E] border border-[#1E1E22] rounded-2xl p-5 sm:p-8 md:p-10 space-y-3 sm:space-y-4">
           <div className="flex items-center justify-between pb-3 border-b border-[#1E1E22]">
             <span className="font-mono text-[10px] sm:text-xs font-bold uppercase tracking-widest text-[#F7D917]">
               01 // Project Overview

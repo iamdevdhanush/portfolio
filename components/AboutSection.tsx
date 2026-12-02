@@ -1,9 +1,37 @@
-import React from 'react';
+import React, { useEffect, useRef } from 'react';
 import { GraduationCap, MapPin, Award } from 'lucide-react';
 import ScrollReveal from './ScrollReveal';
 import { CircularTextRing } from './EditorialAccents';
+import { gsap, prefersReducedMotion } from '../utils/gsapMotion';
 
 const AboutSection: React.FC = () => {
+  const archRef = useRef<HTMLDivElement | null>(null);
+
+  useEffect(() => {
+    const el = archRef.current;
+    if (!el || prefersReducedMotion()) return;
+
+    const ctx = gsap.context(() => {
+      gsap.fromTo(
+        el,
+        { clipPath: 'inset(14% 0% 0% 0%)', opacity: 0 },
+        {
+          clipPath: 'inset(0% 0% 0% 0%)',
+          opacity: 1,
+          duration: 0.85,
+          ease: 'power3.out',
+          scrollTrigger: {
+            trigger: el,
+            start: 'top 90%',
+            once: true,
+          },
+        }
+      );
+    }, archRef);
+
+    return () => ctx.revert();
+  }, []);
+
   return (
     <section id="about" className="py-12 sm:py-16 md:py-22 scroll-mt-24 relative">
       <div className="max-w-6xl mx-auto">
@@ -35,7 +63,7 @@ const AboutSection: React.FC = () => {
                 </div>
 
                 {/* Arched / Capsule Vermilion Frame */}
-                <div className="w-full h-full rounded-t-full rounded-b-[48px] bg-[#FF3B1D] overflow-hidden border border-[#27272A] relative group">
+                <div ref={archRef} className="w-full h-full rounded-t-full rounded-b-[48px] bg-[#FF3B1D] overflow-hidden border border-[#27272A] relative group">
                   <img
                     src="/profile.jpg"
                     alt="Dhanush D Prabhu — Engineering Profile"

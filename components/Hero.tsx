@@ -42,16 +42,34 @@ const Hero: React.FC<HeroProps> = ({ onNavigate }) => {
         )
         .fromTo(
           '.hero-bento-frame',
-          { opacity: 0, scale: 0.96, y: 20 },
-          { opacity: 1, scale: 1, y: 0, duration: 0.8 },
+          { opacity: 0, clipPath: 'inset(10% 0% 0% 0%)', scale: 0.98 },
+          { opacity: 1, clipPath: 'inset(0% 0% 0% 0%)', scale: 1, duration: 0.85, ease: 'power3.out' },
           '-=0.65'
+        )
+        .fromTo(
+          '.hero-portrait-img',
+          { scale: 1.08 },
+          { scale: 1, duration: 1.0, ease: 'power3.out' },
+          '<'
         )
         .fromTo(
           '.hero-meta-bar',
           { opacity: 0, y: 12 },
           { opacity: 1, y: 0, duration: 0.5 },
-          '-=0.4'
+          '-=0.55'
         );
+
+      // Subtle desktop scroll parallax on portrait frame
+      gsap.to('.hero-bento-frame', {
+        y: -22,
+        ease: 'none',
+        scrollTrigger: {
+          trigger: el,
+          start: 'top top',
+          end: 'bottom top',
+          scrub: 0.6,
+        },
+      });
     }, heroRef);
 
     return () => ctx.revert();
@@ -105,7 +123,7 @@ const Hero: React.FC<HeroProps> = ({ onNavigate }) => {
             </div>
 
             {/* Massive Two-Line Condensed Display Name + Kinetic Dots + Script Overlay */}
-            <div className="relative w-full mb-4 sm:mb-5">
+            <div className="relative w-full mb-5 sm:mb-6">
               <h1 className="font-['Anton',sans-serif] italic text-5xl sm:text-6xl md:text-7xl lg:text-[82px] xl:text-[94px] text-[#F4F3EE] tracking-tight leading-[0.9] uppercase select-none w-full overflow-visible">
                 <span className="block w-full overflow-visible">
                   <span className="hero-word-1 hero-title-line inline-flex items-center whitespace-nowrap pr-3 sm:pr-6">
@@ -127,7 +145,7 @@ const Hero: React.FC<HeroProps> = ({ onNavigate }) => {
 
               {/* Overlapping Magenta Handwritten Script Tag (Reference Signature) */}
               <span
-                className="hero-script-tag font-hand text-3xl sm:text-4xl md:text-5xl text-[#EC4899] absolute -bottom-3 sm:-bottom-4 left-24 sm:left-40 pointer-events-none select-none -rotate-4"
+                className="hero-script-tag font-hand text-3xl sm:text-4xl md:text-5xl text-[#EC4899] absolute -bottom-3 sm:-bottom-4 left-28 sm:left-40 pointer-events-none select-none -rotate-4"
                 aria-hidden="true"
               >
                 ai systems
@@ -161,7 +179,7 @@ const Hero: React.FC<HeroProps> = ({ onNavigate }) => {
           {/* RIGHT: BENTO-SLICED PORTRAIT COLLAGE (REFERENCE LAYOUT)   */}
           {/* ========================================================= */}
           <div className="lg:col-span-6 xl:col-span-6 flex justify-center lg:justify-end z-10 mt-2 lg:mt-0">
-            <div className="hero-bento-frame relative w-full max-w-[340px] sm:max-w-[440px] lg:max-w-[520px] aspect-[4/4.3] rounded-2xl overflow-hidden bg-[#0C0C0E] border border-[#1E1E22] group">
+            <div className="hero-bento-frame relative w-full max-w-[340px] sm:max-w-[440px] lg:max-w-[520px] aspect-[4/3.8] sm:aspect-[4/4.3] rounded-2xl overflow-hidden bg-[#0C0C0E] border border-[#1E1E22] group">
 
               {/* Continuous High-Contrast Portrait */}
               <img
@@ -172,7 +190,7 @@ const Hero: React.FC<HeroProps> = ({ onNavigate }) => {
                 height="560"
                 fetchPriority="high"
                 decoding="async"
-                className="w-full h-full object-cover grayscale contrast-115 brightness-95 group-hover:grayscale-0 group-hover:scale-[1.02] transition-all duration-700"
+                className="hero-portrait-img w-full h-full object-cover grayscale contrast-115 brightness-95 group-hover:grayscale-0 group-hover:scale-[1.02] transition-all duration-700"
               />
 
               {/* Subtle Editorial Duotone Vignette */}
