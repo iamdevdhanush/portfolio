@@ -1,5 +1,6 @@
-import React, { useState } from 'react';
-import { ArrowDown, GraduationCap, MapPin } from 'lucide-react';
+import React, { useEffect, useRef, useState } from 'react';
+import { ArrowDown, ArrowUpRight, GraduationCap, MapPin } from 'lucide-react';
+import { gsap, prefersReducedMotion } from '../utils/gsapMotion';
 
 interface HeroProps {
   onNavigate: (id: string) => void;
@@ -7,81 +8,149 @@ interface HeroProps {
 
 const Hero: React.FC<HeroProps> = ({ onNavigate }) => {
   const [imgSrc, setImgSrc] = useState('/profile.jpg');
+  const heroRef = useRef<HTMLDivElement | null>(null);
 
   const handleImgError = () => {
-    if (imgSrc === '/profile.jpg') setImgSrc('https://avatars.githubusercontent.com/u/169132950?v=4');
+    if (imgSrc === '/profile.jpg') {
+      setImgSrc('https://avatars.githubusercontent.com/u/169132950?v=4');
+    }
   };
 
+  useEffect(() => {
+    const el = heroRef.current;
+    if (!el || prefersReducedMotion()) return;
+
+    const ctx = gsap.context(() => {
+      const tl = gsap.timeline({ defaults: { ease: 'power3.out' } });
+
+      tl.fromTo(
+        '.hero-stagger-hook',
+        { opacity: 0, y: 18 },
+        { opacity: 1, y: 0, duration: 0.55, stagger: 0.08 }
+      )
+        .fromTo(
+          '.hero-title-line',
+          { opacity: 0, y: 36 },
+          { opacity: 1, y: 0, duration: 0.7, stagger: 0.1 },
+          '-=0.35'
+        )
+        .fromTo(
+          '.hero-script-tag',
+          { opacity: 0, scale: 0.85, rotate: -8 },
+          { opacity: 1, scale: 1, rotate: -4, duration: 0.5, ease: 'back.out(1.6)' },
+          '-=0.4'
+        )
+        .fromTo(
+          '.hero-bento-frame',
+          { opacity: 0, scale: 0.96, y: 20 },
+          { opacity: 1, scale: 1, y: 0, duration: 0.8 },
+          '-=0.65'
+        )
+        .fromTo(
+          '.hero-meta-bar',
+          { opacity: 0, y: 12 },
+          { opacity: 1, y: 0, duration: 0.5 },
+          '-=0.4'
+        );
+    }, heroRef);
+
+    return () => ctx.revert();
+  }, []);
+
   return (
-    <div className="relative pt-12 sm:pt-16 md:pt-24 pb-0">
-      {/* Hero Content Container */}
-      <div className="max-w-6xl mx-auto px-4 sm:px-8 pb-8 sm:pb-12 md:pb-14">
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-center">
-          
-          {/* ========================================================= */}
-          {/* LEFT: EDITORIAL TYPOGRAPHY & RESTRAINED CTAS              */}
-          {/* ========================================================= */}
-          <div className="lg:col-span-7 xl:col-span-8 flex flex-col items-start z-10 w-full min-w-0">
-            
-            {/* Professional Eyebrow */}
-            <div className="hero-enter-1 flex items-center gap-2 mb-2 sm:mb-3 font-mono text-[11px] sm:text-xs uppercase tracking-widest text-[#8A877F]">
-              <span className="w-2 h-2 rounded-full bg-[#F04B16]" />
-              <span>AI Engineer & Software Architect</span>
-            </div>
+    <div ref={heroRef} className="relative pt-20 sm:pt-24 md:pt-28 pb-12 sm:pb-16 md:pb-20 overflow-hidden">
+      <div className="max-w-6xl mx-auto px-4 sm:px-8">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-6 items-center">
 
-            {/* Massive Two-Line Name: Staggered Word Reveal with Condensed Display */}
-            <h1 className="font-['Anton',sans-serif] italic text-4xl sm:text-6xl md:text-8xl lg:text-[88px] xl:text-[100px] text-[#151515] tracking-tight leading-[0.9] uppercase mb-3 sm:mb-4 select-none w-full overflow-visible">
-              <span className="block w-full overflow-visible">
-                <span className="hero-word-1 inline-block whitespace-nowrap pr-3 sm:pr-6">
-                  DHANUSH D
-                </span>
-              </span>
-              <span className="block w-full overflow-visible">
-                <span className="hero-word-2 inline-block whitespace-nowrap pr-3 sm:pr-6 text-[#151515] hover:text-[#F04B16] transition-colors duration-300">
-                  PRABHU
-                </span>
-              </span>
-            </h1>
+          {/* ========================================================= */}
+          {/* LEFT: UPPER HOOK, PILL CTAS & OVERSIZED CONDENSED NAME    */}
+          {/* ========================================================= */}
+          <div className="lg:col-span-6 xl:col-span-6 flex flex-col items-start z-20 w-full min-w-0">
 
-            {/* Editorial Serif Statement */}
-            <div className="hero-enter-2 mb-2 sm:mb-3">
-              <p className="font-serif italic text-xl sm:text-2xl md:text-3xl text-[#151515] leading-snug font-normal max-w-xl">
-                Building intelligent systems that solve real-world problems.
+            {/* Upper Stacked Question Hook (Reference Style) */}
+            <div className="hero-stagger-hook mb-3 sm:mb-4">
+              <p className="font-['Anton',sans-serif] text-xl sm:text-2xl md:text-3xl text-[#8E8E93] tracking-wide uppercase leading-[1.05]">
+                READY TO ARCHITECT<br />
+                INTELLIGENT<br />
+                SYSTEMS?
               </p>
             </div>
 
-            {/* Supporting Text */}
-            <p className="hero-enter-3 font-sans text-xs sm:text-sm md:text-base text-[#151515]/80 leading-relaxed max-w-lg mb-4 sm:mb-6">
+            {/* Magenta Downward Arrow + Electric Yellow Pill CTA Row */}
+            <div className="hero-stagger-hook flex flex-col items-start gap-2.5 mb-7 sm:mb-10 w-full sm:w-auto">
+              <ArrowDown className="w-5 h-5 text-[#EC4899] stroke-[2.5]" aria-hidden="true" />
+
+              <div className="flex flex-wrap sm:flex-nowrap items-center gap-2 sm:gap-3 w-full sm:w-auto">
+                <button
+                  onClick={() => onNavigate('projects')}
+                  className="flex-1 sm:flex-initial px-3.5 sm:px-7 py-2.5 sm:py-3 bg-[#F7D917] text-[#050505] hover:bg-[#FF3B1D] hover:text-[#F4F3EE] font-mono text-[10px] sm:text-xs font-bold uppercase tracking-wider rounded-full transition-all duration-200 flex items-center justify-center gap-1.5 sm:gap-2 cursor-pointer active:scale-95 min-h-[44px] whitespace-nowrap"
+                >
+                  <span>View Selected Work</span>
+                  <ArrowDown className="w-3.5 h-3.5 shrink-0" />
+                </button>
+
+                <button
+                  onClick={() => onNavigate('contact')}
+                  className="px-4 sm:px-6 py-2.5 sm:py-3 bg-[#0C0C0E] border border-[#27272A] hover:border-[#F7D917] hover:text-[#F7D917] text-[#F4F3EE] font-mono text-[10px] sm:text-xs font-bold uppercase tracking-wider rounded-full transition-all duration-200 cursor-pointer active:scale-95 min-h-[44px] flex items-center justify-center shrink-0 whitespace-nowrap"
+                >
+                  <span>Get In Touch</span>
+                </button>
+              </div>
+            </div>
+
+            {/* Eyebrow Tag */}
+            <div className="hero-stagger-hook flex items-center gap-2 mb-1.5 font-mono text-[11px] sm:text-xs uppercase tracking-widest text-[#F7D917]">
+              <span className="w-2 h-2 rounded-full bg-[#FF3B1D]" />
+              <span>AI Engineer & Software Architect</span>
+            </div>
+
+            {/* Massive Two-Line Condensed Display Name + Kinetic Dots + Script Overlay */}
+            <div className="relative w-full mb-4 sm:mb-5">
+              <h1 className="font-['Anton',sans-serif] italic text-5xl sm:text-6xl md:text-7xl lg:text-[82px] xl:text-[94px] text-[#F4F3EE] tracking-tight leading-[0.9] uppercase select-none w-full overflow-visible">
+                <span className="block w-full overflow-visible">
+                  <span className="hero-word-1 hero-title-line inline-flex items-center whitespace-nowrap pr-3 sm:pr-6">
+                    <span>DHANUSH D</span>
+                    {/* Kinetic Electric Yellow Echo Dots */}
+                    <span className="inline-flex items-center ml-2 sm:ml-3 gap-0.5 pointer-events-none" aria-hidden="true">
+                      <span className="w-4 h-4 sm:w-6 sm:h-6 rounded-full bg-[#F7D917] inline-block" />
+                      <span className="w-3 h-3 sm:w-4 sm:h-4 rounded-full bg-[#F7D917]/70 -ml-1.5 inline-block" />
+                      <span className="w-2 h-2 sm:w-2.5 sm:h-2.5 rounded-full bg-[#F7D917]/40 -ml-1 inline-block" />
+                    </span>
+                  </span>
+                </span>
+                <span className="block w-full overflow-visible">
+                  <span className="hero-word-2 hero-title-line inline-block whitespace-nowrap pr-3 sm:pr-6 text-[#F4F3EE] hover:text-[#F7D917] transition-colors duration-300">
+                    PRABHU
+                  </span>
+                </span>
+              </h1>
+
+              {/* Overlapping Magenta Handwritten Script Tag (Reference Signature) */}
+              <span
+                className="hero-script-tag font-hand text-3xl sm:text-4xl md:text-5xl text-[#EC4899] absolute -bottom-3 sm:-bottom-4 left-24 sm:left-40 pointer-events-none select-none -rotate-4"
+                aria-hidden="true"
+              >
+                ai systems
+              </span>
+            </div>
+
+            {/* Concise Editorial Statement */}
+            <p className="hero-meta-bar font-serif italic text-lg sm:text-2xl text-[#F4F3EE]/90 leading-snug max-w-lg mb-2 mt-2">
+              Building intelligent systems that solve real-world problems.
+            </p>
+            <p className="hero-meta-bar font-sans text-xs sm:text-sm text-[#8E8E93] leading-relaxed max-w-md mb-5">
               Backend engineering, AI systems, and geospatial intelligence.
             </p>
 
-            {/* Two Restrained CTA Buttons (Mobile-first Compact Inline Layout) */}
-            <div className="hero-enter-4 flex flex-row items-center gap-2.5 sm:gap-3.5 mb-5 sm:mb-6 w-full sm:w-auto">
-              <button
-                onClick={() => onNavigate('projects')}
-                className="flex-1 sm:flex-initial px-4 sm:px-6 py-2.5 sm:py-3 bg-[#151515] text-[#FAF7F0] hover:bg-[#F04B16] font-mono text-[11px] sm:text-xs font-bold uppercase tracking-wider rounded transition-all duration-200 flex items-center justify-center gap-1.5 sm:gap-2 cursor-pointer active:scale-95 shadow-sm min-h-[44px]"
-              >
-                <span>View Selected Work</span>
-                <ArrowDown className="w-3.5 h-3.5 shrink-0" />
-              </button>
-
-              <button
-                onClick={() => onNavigate('contact')}
-                className="px-4 sm:px-6 py-2.5 sm:py-3 bg-transparent border border-[#151515] hover:border-[#F04B16] hover:text-[#F04B16] text-[#151515] font-mono text-[11px] sm:text-xs font-bold uppercase tracking-wider rounded transition-all duration-200 cursor-pointer active:scale-95 min-h-[44px] flex items-center justify-center shrink-0"
-              >
-                <span>Get In Touch</span>
-              </button>
-            </div>
-
-            {/* Location & Academic Metadata */}
-            <div className="hero-enter-5 flex flex-wrap items-center gap-2 sm:gap-4 text-[11px] sm:text-xs font-mono text-[#8A877F] pt-3 border-t border-[#E2DAC8] w-full max-w-lg">
+            {/* Location & Academic Metadata Strip */}
+            <div className="hero-meta-bar flex flex-wrap items-center gap-2 sm:gap-4 text-[11px] sm:text-xs font-mono text-[#8E8E93] pt-3 border-t border-[#1E1E22] w-full max-w-lg">
               <div className="flex items-center gap-1.5">
-                <GraduationCap className="w-3.5 h-3.5 text-[#F04B16] shrink-0" />
-                <span className="text-[#151515]">PESIAMS (BCA 2024–2027)</span>
+                <GraduationCap className="w-3.5 h-3.5 text-[#F7D917] shrink-0" />
+                <span className="text-[#F4F3EE]">PESIAMS (BCA 2024–2027)</span>
               </div>
-              <span className="text-[#E2DAC8]">•</span>
+              <span className="text-[#27272A]">•</span>
               <div className="flex items-center gap-1.5">
-                <MapPin className="w-3.5 h-3.5 text-[#F04B16] shrink-0" />
+                <MapPin className="w-3.5 h-3.5 text-[#FF3B1D] shrink-0" />
                 <span>Shimoga, Karnataka, India</span>
               </div>
             </div>
@@ -89,59 +158,65 @@ const Hero: React.FC<HeroProps> = ({ onNavigate }) => {
           </div>
 
           {/* ========================================================= */}
-          {/* RIGHT: INTEGRATED PHOTOGRAPHIC COLLAGE & GEOMETRIC BACKING */}
+          {/* RIGHT: BENTO-SLICED PORTRAIT COLLAGE (REFERENCE LAYOUT)   */}
           {/* ========================================================= */}
-          <div className="lg:col-span-5 xl:col-span-4 flex justify-center lg:justify-end hero-portrait mt-4 sm:mt-6 lg:mt-0">
-            <div className="flex flex-col items-center sm:items-end">
-              
-              {/* Layered Composition Box: Compact and responsive on mobile */}
-              <div className="relative w-[230px] sm:w-[280px] md:w-[320px] h-[280px] sm:h-[350px] md:h-[400px]">
-                
-                {/* 1. Vermilion-Orange Geometric Shape Backing */}
-                <div className="absolute right-1 sm:right-3 top-2 w-[210px] sm:w-[250px] md:w-[290px] h-[250px] sm:h-[320px] md:h-[370px] bg-[#F04B16] rounded-sm -rotate-2 shadow-md z-0 transition-transform duration-500 hover:-rotate-1" />
+          <div className="lg:col-span-6 xl:col-span-6 flex justify-center lg:justify-end z-10 mt-2 lg:mt-0">
+            <div className="hero-bento-frame relative w-full max-w-[340px] sm:max-w-[440px] lg:max-w-[520px] aspect-[4/4.3] rounded-2xl overflow-hidden bg-[#0C0C0E] border border-[#1E1E22] group">
 
-                {/* 2. Black Circular Graphic Behind the Subject */}
-                <div className="absolute -left-3 sm:-left-5 top-6 sm:top-8 w-36 sm:w-48 h-36 sm:h-48 rounded-full bg-[#151515] z-0 opacity-95 pointer-events-none" />
+              {/* Continuous High-Contrast Portrait */}
+              <img
+                src={imgSrc}
+                onError={handleImgError}
+                alt="Dhanush D Prabhu — AI Engineer & Software Architect"
+                width="520"
+                height="560"
+                fetchPriority="high"
+                decoding="async"
+                className="w-full h-full object-cover grayscale contrast-115 brightness-95 group-hover:grayscale-0 group-hover:scale-[1.02] transition-all duration-700"
+              />
 
-                {/* 3. Subtle Warm Paper Layer Behind */}
-                <div className="absolute -left-1 bottom-3 sm:bottom-4 w-32 sm:w-44 h-32 sm:h-44 bg-[#FAF7F0] border border-[#E2DAC8] rounded-sm rotate-2 z-0 shadow-sm opacity-80" />
+              {/* Subtle Editorial Duotone Vignette */}
+              <div className="absolute inset-0 bg-gradient-to-tr from-[#050505]/75 via-transparent to-[#3B3BFF]/15 pointer-events-none" />
 
-                {/* 4. Main Portrait: Clean, Natural Contrast & Clear Visibility with Mask Reveal */}
-                <div className="hero-portrait-reveal absolute left-2.5 sm:left-4 top-4 sm:top-5 w-[210px] sm:w-[250px] md:w-[290px] h-[250px] sm:h-[320px] md:h-[370px] z-10 overflow-hidden rounded-sm border border-[#151515] shadow-xl bg-[#E2DAC8] group">
-                  <img
-                    src={imgSrc}
-                    onError={handleImgError}
-                    alt="Dhanush D Prabhu"
-                    width="300"
-                    height="390"
-                    fetchPriority="high"
-                    decoding="async"
-                    className="w-full h-full object-cover grayscale contrast-105 brightness-100 group-hover:contrast-110 transition-all duration-500"
-                  />
-
-                  {/* Clean Bottom Gradient for Visual Cohesion */}
-                  <div className="absolute inset-0 bg-gradient-to-t from-[#151515]/70 via-transparent to-transparent pointer-events-none" />
-                  
-                  {/* Subtle Identification Meta */}
-                  <div className="absolute bottom-2 left-2.5 right-2.5 flex items-center justify-between pointer-events-none text-white/90">
-                    <span className="font-mono text-[9px] sm:text-[10px] tracking-wider uppercase font-semibold">
-                      Dhanush D Prabhu
-                    </span>
-                    <span className="font-mono text-[8px] sm:text-[9px] text-[#F04B16] font-bold">
-                      ARCHIVE // 2026
-                    </span>
-                  </div>
-                </div>
-
+              {/* Bento-Cut Obsidian Grid Dividers (Slicing Portrait into Asymmetrical Panes) */}
+              <div className="absolute inset-0 pointer-events-none" aria-hidden="true">
+                {/* Vertical Split Divider (42% from left) */}
+                <div className="absolute top-0 bottom-0 left-[42%] w-[6px] sm:w-[8px] bg-[#050505]" />
+                {/* Far-right Vertical Slice Divider (88% from left) */}
+                <div className="absolute top-0 bottom-0 left-[88%] w-[6px] sm:w-[8px] bg-[#050505]" />
+                {/* Horizontal Split on Left Pane (28% from top) */}
+                <div className="absolute top-[28%] left-0 w-[42%] h-[6px] sm:h-[8px] bg-[#050505]" />
+                {/* Horizontal Split on Center-Right Pane (74% from top) */}
+                <div className="absolute top-[74%] left-[42%] w-[46%] h-[6px] sm:h-[8px] bg-[#050505]" />
               </div>
 
-              {/* 5. Intentionally Attached Signature Plaque */}
-              <div className="w-[230px] sm:w-[280px] md:w-[320px] mt-2 pt-2 border-t border-[#E2DAC8]/80 flex items-center justify-between text-xs">
-                <span className="font-hand text-lg sm:text-2xl text-[#151515] select-none">
-                  ✦ Dhanush D Prabhu
+              {/* Pane 1 Overlay: Top-Left Pill Metadata */}
+              <div className="absolute top-3 left-3 sm:top-4 sm:left-4 pointer-events-none">
+                <span className="font-mono text-[10px] sm:text-xs text-[#F4F3EE]/90 tracking-wide bg-[#050505]/65 backdrop-blur-sm px-2.5 py-1 rounded-full border border-[#F4F3EE]/15">
+                  Backend • AI • Geospatial
                 </span>
-                <span className="font-mono text-[9px] sm:text-[10px] text-[#8A877F] uppercase tracking-wider">
-                  STUDIO ARCHIVE
+              </div>
+
+              {/* Pane 2 Overlay: Top-Right Arrow & Studio Mark */}
+              <div className="absolute top-3 right-[14%] sm:top-4 flex flex-col items-end gap-1 pointer-events-none">
+                <ArrowUpRight className="w-5 h-5 sm:w-6 sm:h-6 text-[#F7D917]" />
+                <div className="text-right font-mono text-[9px] sm:text-[10px] leading-tight text-[#F4F3EE] bg-[#050505]/70 backdrop-blur-sm px-2 py-1 rounded border border-[#27272A]">
+                  <span className="font-bold text-[#F7D917] block">DHANUSH</span>
+                  <span>STUDIO // 2026</span>
+                </div>
+              </div>
+
+              {/* Far-Right Thin Slice: Vertical Rotated Label */}
+              <div className="absolute bottom-5 right-1 sm:right-2 origin-bottom-right -rotate-90 translate-x-full pointer-events-none hidden sm:block">
+                <span className="font-mono text-[9px] tracking-widest uppercase text-[#F4F3EE]/80 whitespace-nowrap">
+                  AI SYSTEMS ARCHITECT
+                </span>
+              </div>
+
+              {/* Bottom-Left Identification Tag */}
+              <div className="absolute bottom-3 left-3 sm:bottom-4 sm:left-4 pointer-events-none">
+                <span className="font-hand text-lg sm:text-2xl text-[#F4F3EE] drop-shadow">
+                  ✦ Dhanush D Prabhu
                 </span>
               </div>
 
@@ -149,24 +224,6 @@ const Hero: React.FC<HeroProps> = ({ onNavigate }) => {
           </div>
 
         </div>
-      </div>
-
-      {/* ============================================================= */}
-      {/* SUBTLE, ORGANIC TORN-PAPER SECTION TRANSITION                 */}
-      {/* Delicate, non-repeating deckle edge cutting into #151515      */}
-      {/* ============================================================= */}
-      <div className="w-full overflow-hidden leading-none z-20 -mb-1 pointer-events-none" aria-hidden="true">
-        <svg
-          viewBox="0 0 1440 40"
-          fill="none"
-          preserveAspectRatio="none"
-          className="w-full h-6 sm:h-8 md:h-9 text-[#151515]"
-        >
-          <path
-            d="M0,16 C75,20 130,12 210,21 C270,15 330,23 410,17 C480,24 550,14 630,21 C710,16 780,25 860,18 C930,22 1000,15 1080,22 C1150,17 1220,24 1300,16 C1370,22 1410,18 1440,20 L1440,40 L0,40 Z"
-            fill="currentColor"
-          />
-        </svg>
       </div>
     </div>
   );

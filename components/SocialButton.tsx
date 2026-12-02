@@ -18,7 +18,7 @@ const SocialButton: React.FC<SocialButtonProps> = ({ icon, href = '#', label }) 
       href={href}
       target="_blank"
       rel="noreferrer"
-      className="w-11 h-11 rounded-xl bg-[#FAF7F0] border border-[#E2DAC8] flex items-center justify-center text-[#151515] hover:text-[#F04B16] hover:border-[#F04B16] hover:-translate-y-0.5 active:scale-95 transition-all duration-300 ease-out cursor-pointer shadow-sm"
+      className="w-11 h-11 rounded-full bg-[#0C0C0E] border border-[#27272A] flex items-center justify-center text-[#F4F3EE] hover:text-[#050505] hover:bg-[#F7D917] hover:border-[#F7D917] hover:-translate-y-0.5 active:scale-95 transition-all duration-300 ease-out cursor-pointer"
       aria-label={label || fallbackLabel}
     >
       {icon}

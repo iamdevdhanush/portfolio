@@ -4,6 +4,7 @@ import { achievementsData } from '../data/achievements';
 import AchievementModal from './AchievementModal';
 import AchievementPlaque from './AchievementPlaque';
 import ScrollReveal from './ScrollReveal';
+import { JaggedSeal } from './EditorialAccents';
 import type { AchievementDetail } from '../types';
 
 const AchievementStrip: React.FC = () => {
@@ -19,26 +20,32 @@ const AchievementStrip: React.FC = () => {
   };
 
   return (
-    <section id="achievements" className="w-full px-4 sm:px-8 pt-10 sm:pt-14 md:pt-16 pb-14 sm:pb-20 md:pb-24 bg-[#151515] text-[#FAF7F0] ink-grain scroll-mt-20">
+    <section id="achievements" className="w-full px-4 sm:px-8 pt-12 sm:pt-16 md:pt-20 pb-14 sm:pb-20 md:pb-24 bg-[#050505] text-[#F4F3EE] scroll-mt-20 relative">
       <div className="max-w-6xl mx-auto">
-        
-        {/* Section Header */}
-        <ScrollReveal direction="up" distance={16} duration={500}>
-          <div className="flex flex-col md:flex-row md:items-end justify-between gap-3 sm:gap-4 mb-8 sm:mb-12 pb-4 sm:pb-6 border-b border-[#2A2A2A]">
-            <div>
-              <div className="flex items-center gap-2 mb-1.5 sm:mb-2 font-mono text-[11px] sm:text-xs uppercase tracking-widest text-[#F04B16]">
-                <span className="w-2 h-2 rounded-full bg-[#F04B16]" />
+
+        {/* Section Header with Jagged Mint Seal & Tilted Yellow Pill */}
+        <ScrollReveal direction="up" distance={18} duration={550}>
+          <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-10 sm:mb-14 pb-6 border-b border-[#1E1E22]">
+            <div className="relative">
+              <div className="flex items-center gap-2 mb-2 font-mono text-[11px] sm:text-xs uppercase tracking-widest text-[#F7D917]">
+                <span className="w-2 h-2 rounded-full bg-[#10B981]" />
                 <span>Verified Honors // 2024–2026</span>
               </div>
-              <h2 className="font-display text-3xl sm:text-5xl md:text-7xl text-[#FAF7F0] tracking-tight uppercase">
+              <h2 className="font-['Anton',sans-serif] text-4xl sm:text-6xl md:text-7xl text-[#F4F3EE] tracking-tight uppercase leading-[0.95]">
                 Visual Award Archive
               </h2>
-              <p className="font-serif italic text-sm sm:text-base md:text-lg text-[#8A877F] mt-1">
-                Documented competition records from collegiate, state, and national hackathons.
-              </p>
+              <div className="flex flex-wrap items-center gap-3 mt-2.5">
+                <span className="inline-block -rotate-2 px-3 py-0.5 rounded-full bg-[#F7D917] text-[#050505] font-mono text-[10px] sm:text-xs font-bold uppercase tracking-wider">
+                  ✦ 05 Citations ✦
+                </span>
+                <p className="font-serif italic text-sm sm:text-base md:text-lg text-[#8E8E93]">
+                  Documented competition records from collegiate, state, and national hackathons.
+                </p>
+              </div>
             </div>
-            <div className="text-right hidden md:block font-mono text-xs text-[#8A877F]">
-              <span>[ 05 VERIFIED CITATIONS ]</span>
+
+            <div className="hidden md:flex items-center">
+              <JaggedSeal label="verified" bgColor="#10B981" textColor="#050505" className="rotate-6" />
             </div>
           </div>
         </ScrollReveal>
@@ -61,43 +68,43 @@ const AchievementStrip: React.FC = () => {
                   tabIndex={0}
                   role="button"
                   aria-label={`Open verified case study for ${item.eventName}`}
-                  className="group h-full bg-[#090909] border border-[#2A2A2A] hover:border-[#F04B16] rounded-xl p-4 sm:p-6 flex flex-col justify-between transition-all duration-300 cursor-pointer focus:outline-none focus:ring-2 focus:ring-[#F04B16] hover:-translate-y-1"
+                  className="group h-full bg-[#0C0C0E] border border-[#1E1E22] hover:border-[#F7D917] rounded-2xl p-4 sm:p-5 flex flex-col justify-between transition-all duration-300 cursor-pointer focus:outline-none focus:ring-2 focus:ring-[#F7D917] hover:-translate-y-1"
                 >
                   <div>
-                    {/* Consistent Aspect Ratio Visual Banner */}
-                    <div className="mb-3 sm:mb-4">
+                    {/* Consistent Aspect Ratio Archival Plaque */}
+                    <div className="mb-3.5 sm:mb-4">
                       <AchievementPlaque achievement={item} variant="card" />
                     </div>
 
                     {/* Meta: Award & Year */}
-                    <div className="flex items-center justify-between gap-2 mb-1.5 sm:mb-2">
-                      <span className="inline-block px-2 py-0.5 rounded font-mono text-[10px] sm:text-[11px] font-bold uppercase tracking-wider bg-[#F04B16] text-[#FAF7F0]">
+                    <div className="flex items-center justify-between gap-2 mb-2">
+                      <span className="inline-block px-2.5 py-0.5 rounded-full font-mono text-[10px] sm:text-[11px] font-bold uppercase tracking-wider bg-[#FF3B1D] text-[#050505]">
                         {item.award}
                       </span>
-                      <div className="flex items-center gap-1 font-mono text-[11px] sm:text-xs text-[#8A877F]">
+                      <div className="flex items-center gap-1 font-mono text-[11px] sm:text-xs text-[#8E8E93]">
                         <Calendar className="w-3 h-3" />
                         <span>{item.date}</span>
                       </div>
                     </div>
 
                     {/* Competition Name */}
-                    <h3 className="font-serif text-base sm:text-lg lg:text-xl text-[#FAF7F0] group-hover:text-[#F04B16] transition-colors leading-snug mb-1">
+                    <h3 className="font-serif text-lg sm:text-xl text-[#F4F3EE] group-hover:text-[#F7D917] transition-colors leading-snug mb-1">
                       {item.eventName}
                     </h3>
 
                     {/* Organization */}
-                    <p className="font-mono text-[11px] sm:text-xs text-[#8A877F] mb-2 sm:mb-3">
+                    <p className="font-mono text-[11px] sm:text-xs text-[#8E8E93] mb-2">
                       {item.organization}
                     </p>
 
-                    {/* One Short Sentence Description */}
-                    <p className="font-sans text-xs text-[#8A877F] leading-relaxed">
+                    {/* Concise Description */}
+                    <p className="font-sans text-xs text-[#8E8E93] leading-relaxed">
                       {shortDesc}
                     </p>
                   </div>
 
                   {/* Bottom Action Link */}
-                  <div className="pt-3 sm:pt-4 mt-3 sm:mt-4 border-t border-[#2A2A2A] flex items-center justify-between font-mono text-xs text-[#8A877F] group-hover:text-[#F04B16] transition-colors min-h-[36px]">
+                  <div className="pt-3 mt-4 border-t border-[#1E1E22] flex items-center justify-between font-mono text-xs text-[#8E8E93] group-hover:text-[#F7D917] transition-colors min-h-[36px]">
                     <span>Inspect Case Study</span>
                     <ArrowUpRight className="w-3.5 h-3.5 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
                   </div>

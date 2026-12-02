@@ -1,6 +1,7 @@
 import React, { useState } from 'react';
 import { Mail, Github, Linkedin, FileText, Check, Copy, ArrowUpRight } from 'lucide-react';
 import ScrollReveal from './ScrollReveal';
+import { EditorialStarburst } from './EditorialAccents';
 
 const ContactSection: React.FC = () => {
   const [copied, setCopied] = useState(false);
@@ -25,34 +26,39 @@ const ContactSection: React.FC = () => {
   };
 
   return (
-    <section id="contact" className="w-full px-4 sm:px-8 pt-10 sm:pt-16 md:pt-20 pb-12 sm:pb-16 md:pb-20 bg-[#090909] text-[#FAF7F0] ink-grain scroll-mt-20">
-      <div className="max-w-6xl mx-auto">
+    <section id="contact" className="w-full px-4 sm:px-8 pt-14 sm:pt-20 md:pt-24 pb-14 sm:pb-20 bg-[#0C0C0E] border-t border-[#1E1E22] text-[#F4F3EE] scroll-mt-20 relative overflow-hidden">
+      <div className="max-w-6xl mx-auto relative z-10">
         <ScrollReveal direction="up" distance={20} duration={600}>
-          <div>
-            
-            <div className="flex items-center gap-2 mb-3 sm:mb-4 font-mono text-[11px] sm:text-xs uppercase tracking-widest text-[#F04B16]">
-              <span className="w-2 h-2 rounded-full bg-[#F04B16]" />
+          <div className="relative">
+
+            <div className="flex items-center gap-2 mb-3 sm:mb-4 font-mono text-[11px] sm:text-xs uppercase tracking-widest text-[#F7D917]">
+              <span className="w-2 h-2 rounded-full bg-[#FF3B1D]" />
               <span>Colophon // Direct Communication</span>
             </div>
 
-            {/* Controlled Responsive Headline Wrapping */}
-            <h2 className="font-display text-3xl sm:text-5xl md:text-7xl lg:text-9xl text-[#FAF7F0] tracking-tight leading-[0.95] uppercase mb-3 sm:mb-4">
-              Let's Build Something<br />
-              <span className="text-[#FAF7F0] hover:text-[#F04B16] transition-colors duration-300">
-                That Matters.
-              </span>
-            </h2>
+            <div className="relative inline-block">
+              <EditorialStarburst
+                color="#FF3B1D"
+                size={110}
+                className="-right-12 -top-6 absolute z-0 opacity-85 hidden md:block"
+              />
+              <h2 className="relative z-10 font-['Anton',sans-serif] text-4xl sm:text-6xl md:text-7xl lg:text-9xl text-[#F4F3EE] tracking-tight leading-[0.92] uppercase mb-4">
+                Let's Build Something<br />
+                <span className="text-[#F7D917] hover:text-[#FF3B1D] transition-colors duration-300">
+                  That Matters.
+                </span>
+              </h2>
+            </div>
 
-            {/* Concise Supporting Sentence */}
-            <p className="font-serif italic text-sm sm:text-lg md:text-xl text-[#8A877F] max-w-xl font-normal leading-relaxed mb-6 sm:mb-8">
+            <p className="font-serif italic text-base sm:text-xl text-[#8E8E93] max-w-xl font-normal leading-relaxed mb-8">
               Open to backend engineering roles, AI systems architecture, and technical collaborations.
             </p>
 
-            {/* Email Contact Action: Full-width on mobile without awkward overflow */}
-            <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-2.5 sm:gap-3.5 mb-8 sm:mb-10 w-full sm:w-auto">
+            {/* Electric Yellow Primary Email Pill + Copy Action */}
+            <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-3 mb-10 w-full sm:w-auto">
               <a
                 href={`mailto:${email}`}
-                className="inline-flex items-center justify-center gap-2 px-4 sm:px-6 py-2.5 sm:py-3.5 bg-[#F04B16] text-[#FAF7F0] hover:bg-[#D93E0D] font-mono text-xs font-bold uppercase tracking-wider rounded transition-colors active:scale-95 shadow-md shadow-[#F04B16]/20 min-h-[44px]"
+                className="inline-flex items-center justify-center gap-2 px-6 py-3.5 bg-[#F7D917] text-[#050505] hover:bg-[#FF3B1D] hover:text-[#F4F3EE] font-mono text-xs font-bold uppercase tracking-wider rounded-full transition-colors active:scale-95 min-h-[44px]"
               >
                 <Mail className="w-4 h-4 shrink-0" />
                 <span className="truncate">{email}</span>
@@ -61,32 +67,32 @@ const ContactSection: React.FC = () => {
 
               <button
                 onClick={handleCopyEmail}
-                className="px-4 py-2.5 sm:py-3.5 rounded border border-[#2A2A2A] hover:border-[#F04B16] font-mono text-xs text-[#FAF7F0] hover:text-[#F04B16] transition-colors flex items-center justify-center gap-2 cursor-pointer active:scale-95 min-h-[44px]"
+                className="px-5 py-3.5 rounded-full border border-[#27272A] bg-[#050505] hover:border-[#F7D917] font-mono text-xs text-[#F4F3EE] hover:text-[#F7D917] transition-colors flex items-center justify-center gap-2 cursor-pointer active:scale-95 min-h-[44px]"
                 aria-label="Copy email address"
               >
                 {copied ? (
                   <>
-                    <Check className="w-4 h-4 text-emerald-400" />
-                    <span className="text-emerald-400">COPIED</span>
+                    <Check className="w-4 h-4 text-[#10B981]" />
+                    <span className="text-[#10B981]">COPIED</span>
                   </>
                 ) : (
                   <>
-                    <Copy className="w-4 h-4 text-[#8A877F]" />
+                    <Copy className="w-4 h-4 text-[#8E8E93]" />
                     <span>COPY EMAIL</span>
                   </>
                 )}
               </button>
             </div>
 
-            {/* Direct Channel Connectors: Tappable and organized on mobile */}
-            <div className="pt-5 sm:pt-6 border-t border-[#2A2A2A] flex flex-col sm:flex-row sm:flex-wrap items-start sm:items-center gap-3 sm:gap-8 font-mono text-xs text-[#8A877F]">
+            {/* Direct Channel Connectors */}
+            <div className="pt-6 border-t border-[#1E1E22] flex flex-col sm:flex-row sm:flex-wrap items-start sm:items-center gap-3 sm:gap-8 font-mono text-xs text-[#8E8E93]">
               <a
                 href="https://github.com/iamdevdhanush"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="hover:text-[#F04B16] transition-colors flex items-center gap-2 font-bold min-h-[44px]"
+                className="hover:text-[#F7D917] transition-colors flex items-center gap-2 font-bold min-h-[44px]"
               >
-                <Github className="w-4 h-4 text-[#F04B16] shrink-0" />
+                <Github className="w-4 h-4 text-[#F7D917] shrink-0" />
                 <span>GITHUB</span>
               </a>
 
@@ -94,18 +100,18 @@ const ContactSection: React.FC = () => {
                 href="https://www.linkedin.com/in/dhanushdprabhu/"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="hover:text-[#F04B16] transition-colors flex items-center gap-2 font-bold min-h-[44px]"
+                className="hover:text-[#F7D917] transition-colors flex items-center gap-2 font-bold min-h-[44px]"
               >
-                <Linkedin className="w-4 h-4 text-[#F04B16] shrink-0" />
+                <Linkedin className="w-4 h-4 text-[#F7D917] shrink-0" />
                 <span>LINKEDIN</span>
               </a>
 
               <a
                 href="/Dhanush_D_Prabhu_Resume.pdf"
                 onClick={handleResumeClick}
-                className="hover:text-[#F04B16] transition-colors flex items-center gap-2 font-bold min-h-[44px]"
+                className="hover:text-[#F7D917] transition-colors flex items-center gap-2 font-bold min-h-[44px]"
               >
-                <FileText className="w-4 h-4 text-[#F04B16] shrink-0" />
+                <FileText className="w-4 h-4 text-[#F7D917] shrink-0" />
                 <span>DOWNLOAD RESUME (PDF)</span>
               </a>
             </div>

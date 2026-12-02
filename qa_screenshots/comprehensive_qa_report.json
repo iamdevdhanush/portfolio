@@ -41,8 +41,8 @@
       "headingCheck": {
         "h1Text": "DHANUSH D\nPRABHU",
         "word1Text": "DHANUSH D",
-        "word1Right": 169,
-        "word1Width": 153,
+        "word1Right": 254,
+        "word1Width": 238,
         "word1FitsInside": true,
         "word2FitsInside": true,
         "winW": 320
@@ -50,37 +50,37 @@
       "sectionsCheck": [
         {
           "id": "home",
-          "height": 823,
+          "height": 958,
           "fitsWidth": true
         },
         {
           "id": "projects",
-          "height": 2536,
+          "height": 2823,
           "fitsWidth": true
         },
         {
           "id": "achievements",
-          "height": 2245,
+          "height": 2419,
           "fitsWidth": true
         },
         {
           "id": "about",
-          "height": 647,
+          "height": 1101,
           "fitsWidth": true
         },
         {
           "id": "hackathons",
-          "height": 983,
+          "height": 1059,
           "fitsWidth": true
         },
         {
           "id": "skills",
-          "height": 1275,
+          "height": 1435,
           "fitsWidth": true
         },
         {
           "id": "contact",
-          "height": 562,
+          "height": 664,
           "fitsWidth": true
         }
       ],
@@ -129,8 +129,8 @@
       "headingCheck": {
         "h1Text": "DHANUSH D\nPRABHU",
         "word1Text": "DHANUSH D",
-        "word1Right": 169,
-        "word1Width": 153,
+        "word1Right": 254,
+        "word1Width": 238,
         "word1FitsInside": true,
         "word2FitsInside": true,
         "winW": 360
@@ -138,37 +138,37 @@
       "sectionsCheck": [
         {
           "id": "home",
-          "height": 814,
+          "height": 1001,
           "fitsWidth": true
         },
         {
           "id": "projects",
-          "height": 2467,
+          "height": 2744,
           "fitsWidth": true
         },
         {
           "id": "achievements",
-          "height": 2331,
+          "height": 2446,
           "fitsWidth": true
         },
         {
           "id": "about",
-          "height": 568,
+          "height": 1017,
           "fitsWidth": true
         },
         {
           "id": "hackathons",
-          "height": 966,
+          "height": 1026,
           "fitsWidth": true
         },
         {
           "id": "skills",
-          "height": 1202,
+          "height": 1353,
           "fitsWidth": true
         },
         {
           "id": "contact",
-          "height": 562,
+          "height": 631,
           "fitsWidth": true
         }
       ],
@@ -217,8 +217,8 @@
       "headingCheck": {
         "h1Text": "DHANUSH D\nPRABHU",
         "word1Text": "DHANUSH D",
-        "word1Right": 169,
-        "word1Width": 153,
+        "word1Right": 254,
+        "word1Width": 238,
         "word1FitsInside": true,
         "word2FitsInside": true,
         "winW": 375
@@ -226,37 +226,37 @@
       "sectionsCheck": [
         {
           "id": "home",
-          "height": 814,
+          "height": 1014,
           "fitsWidth": true
         },
         {
           "id": "projects",
-          "height": 2350,
+          "height": 2709,
           "fitsWidth": true
         },
         {
           "id": "achievements",
-          "height": 2378,
+          "height": 2493,
           "fitsWidth": true
         },
         {
           "id": "about",
-          "height": 542,
+          "height": 1017,
           "fitsWidth": true
         },
         {
           "id": "hackathons",
-          "height": 966,
+          "height": 1026,
           "fitsWidth": true
         },
         {
           "id": "skills",
-          "height": 1173,
+          "height": 1353,
           "fitsWidth": true
         },
         {
           "id": "contact",
-          "height": 562,
+          "height": 631,
           "fitsWidth": true
         }
       ],
@@ -305,8 +305,8 @@
       "headingCheck": {
         "h1Text": "DHANUSH D\nPRABHU",
         "word1Text": "DHANUSH D",
-        "word1Right": 169,
-        "word1Width": 153,
+        "word1Right": 254,
+        "word1Width": 238,
         "word1FitsInside": true,
         "word2FitsInside": true,
         "winW": 390
@@ -314,37 +314,37 @@
       "sectionsCheck": [
         {
           "id": "home",
-          "height": 795,
+          "height": 994,
           "fitsWidth": true
         },
         {
           "id": "projects",
-          "height": 2260,
+          "height": 2592,
           "fitsWidth": true
         },
         {
           "id": "achievements",
-          "height": 2406,
+          "height": 2520,
           "fitsWidth": true
         },
         {
           "id": "about",
-          "height": 542,
+          "height": 991,
           "fitsWidth": true
         },
         {
           "id": "hackathons",
-          "height": 966,
+          "height": 1026,
           "fitsWidth": true
         },
         {
           "id": "skills",
-          "height": 1173,
+          "height": 1353,
           "fitsWidth": true
         },
         {
           "id": "contact",
-          "height": 562,
+          "height": 631,
           "fitsWidth": true
         }
       ],
@@ -393,8 +393,8 @@
       "headingCheck": {
         "h1Text": "DHANUSH D\nPRABHU",
         "word1Text": "DHANUSH D",
-        "word1Right": 169,
-        "word1Width": 153,
+        "word1Right": 254,
+        "word1Width": 238,
         "word1FitsInside": true,
         "word2FitsInside": true,
         "winW": 414
@@ -402,37 +402,37 @@
       "sectionsCheck": [
         {
           "id": "home",
-          "height": 795,
+          "height": 970,
           "fitsWidth": true
         },
         {
           "id": "projects",
-          "height": 2216,
+          "height": 2519,
           "fitsWidth": true
         },
         {
           "id": "achievements",
-          "height": 2442,
+          "height": 2556,
           "fitsWidth": true
         },
         {
           "id": "about",
-          "height": 526,
+          "height": 975,
           "fitsWidth": true
         },
         {
           "id": "hackathons",
-          "height": 966,
+          "height": 1026,
           "fitsWidth": true
         },
         {
           "id": "skills",
-          "height": 1173,
+          "height": 1353,
           "fitsWidth": true
         },
         {
           "id": "contact",
-          "height": 562,
+          "height": 631,
           "fitsWidth": true
         }
       ],
@@ -481,8 +481,8 @@
       "headingCheck": {
         "h1Text": "DHANUSH D\nPRABHU",
         "word1Text": "DHANUSH D",
-        "word1Right": 169,
-        "word1Width": 153,
+        "word1Right": 254,
+        "word1Width": 238,
         "word1FitsInside": true,
         "word2FitsInside": true,
         "winW": 430
@@ -490,37 +490,37 @@
       "sectionsCheck": [
         {
           "id": "home",
-          "height": 795,
+          "height": 970,
           "fitsWidth": true
         },
         {
           "id": "projects",
-          "height": 2176,
+          "height": 2474,
           "fitsWidth": true
         },
         {
           "id": "achievements",
-          "height": 2492,
+          "height": 2606,
           "fitsWidth": true
         },
         {
           "id": "about",
-          "height": 510,
+          "height": 975,
           "fitsWidth": true
         },
         {
           "id": "hackathons",
-          "height": 966,
+          "height": 1026,
           "fitsWidth": true
         },
         {
           "id": "skills",
-          "height": 1173,
+          "height": 1321,
           "fitsWidth": true
         },
         {
           "id": "contact",
-          "height": 562,
+          "height": 631,
           "fitsWidth": true
         }
       ],
@@ -569,8 +569,8 @@
       "headingCheck": {
         "h1Text": "DHANUSH D\nPRABHU",
         "word1Text": "DHANUSH D",
-        "word1Right": 431,
-        "word1Width": 399,
+        "word1Right": 395,
+        "word1Width": 363,
         "word1FitsInside": true,
         "word2FitsInside": true,
         "winW": 768
@@ -578,37 +578,37 @@
       "sectionsCheck": [
         {
           "id": "home",
-          "height": 1158,
+          "height": 1278,
           "fitsWidth": true
         },
         {
           "id": "projects",
-          "height": 2404,
+          "height": 2469,
           "fitsWidth": true
         },
         {
           "id": "achievements",
-          "height": 1814,
+          "height": 1855,
           "fitsWidth": true
         },
         {
           "id": "about",
-          "height": 622,
+          "height": 1156,
           "fitsWidth": true
         },
         {
           "id": "hackathons",
-          "height": 689,
+          "height": 773,
           "fitsWidth": true
         },
         {
           "id": "skills",
-          "height": 852,
+          "height": 913,
           "fitsWidth": true
         },
         {
           "id": "contact",
-          "height": 595,
+          "height": 612,
           "fitsWidth": true
         }
       ],
@@ -629,36 +629,36 @@
         "docW": 1018,
         "bodyW": 1018,
         "hasHorizontalOverflow": false,
-        "offenderCount": 3,
+        "offenderCount": 7,
         "topOffenders": [
+          {
+            "tag": "DIV",
+            "id": "",
+            "className": "absolute bottom-5 right-1 sm:right-2 origin-bottom",
+            "right": 1095,
+            "width": 24
+          },
+          {
+            "tag": "SPAN",
+            "id": "",
+            "className": "font-mono text-[9px] tracking-widest uppercase tex",
+            "right": 1090,
+            "width": 11
+          },
           {
             "tag": "SPAN",
             "id": "",
             "className": "font-mono text-[42px] sm:text-[72px] font-black up",
             "right": 1138,
             "width": 1258
-          },
-          {
-            "tag": "SPAN",
-            "id": "",
-            "className": "font-mono text-[42px] sm:text-[72px] font-black up",
-            "right": 1389,
-            "width": 1109
-          },
-          {
-            "tag": "SPAN",
-            "id": "",
-            "className": "font-mono text-[42px] sm:text-[72px] font-black up",
-            "right": 1163,
-            "width": 1308
           }
         ]
       },
       "headingCheck": {
         "h1Text": "DHANUSH D\nPRABHU",
         "word1Text": "DHANUSH D",
-        "word1Right": 401,
-        "word1Width": 369,
+        "word1Right": 433,
+        "word1Width": 401,
         "word1FitsInside": true,
         "word2FitsInside": true,
         "winW": 1024
@@ -666,37 +666,37 @@
       "sectionsCheck": [
         {
           "id": "home",
-          "height": 637,
+          "height": 785,
           "fitsWidth": true
         },
         {
           "id": "projects",
-          "height": 1979,
+          "height": 2037,
           "fitsWidth": true
         },
         {
           "id": "achievements",
-          "height": 1286,
+          "height": 1274,
           "fitsWidth": true
         },
         {
           "id": "about",
-          "height": 438,
+          "height": 716,
           "fitsWidth": true
         },
         {
           "id": "hackathons",
-          "height": 689,
+          "height": 745,
           "fitsWidth": true
         },
         {
           "id": "skills",
-          "height": 695,
+          "height": 733,
           "fitsWidth": true
         },
         {
           "id": "contact",
-          "height": 835,
+          "height": 852,
           "fitsWidth": true
         }
       ],
@@ -717,29 +717,36 @@
         "docW": 1274,
         "bodyW": 1274,
         "hasHorizontalOverflow": false,
-        "offenderCount": 2,
+        "offenderCount": 4,
         "topOffenders": [
+          {
+            "tag": "DIV",
+            "id": "",
+            "className": "absolute bottom-5 right-1 sm:right-2 origin-bottom",
+            "right": 1290,
+            "width": 24
+          },
+          {
+            "tag": "SPAN",
+            "id": "",
+            "className": "font-mono text-[9px] tracking-widest uppercase tex",
+            "right": 1285,
+            "width": 11
+          },
           {
             "tag": "SPAN",
             "id": "",
             "className": "font-mono text-[42px] sm:text-[72px] font-black up",
             "right": 1583,
             "width": 1109
-          },
-          {
-            "tag": "SPAN",
-            "id": "",
-            "className": "font-mono text-[42px] sm:text-[72px] font-black up",
-            "right": 1291,
-            "width": 1308
           }
         ]
       },
       "headingCheck": {
         "h1Text": "DHANUSH D\nPRABHU",
         "word1Text": "DHANUSH D",
-        "word1Right": 508,
-        "word1Width": 415,
+        "word1Right": 541,
+        "word1Width": 448,
         "word1FitsInside": true,
         "word2FitsInside": true,
         "winW": 1280
@@ -747,37 +754,37 @@
       "sectionsCheck": [
         {
           "id": "home",
-          "height": 661,
+          "height": 809,
           "fitsWidth": true
         },
         {
           "id": "projects",
-          "height": 1875,
+          "height": 1889,
           "fitsWidth": true
         },
         {
           "id": "achievements",
-          "height": 1293,
+          "height": 1309,
           "fitsWidth": true
         },
         {
           "id": "about",
-          "height": 436,
+          "height": 716,
           "fitsWidth": true
         },
         {
           "id": "hackathons",
-          "height": 689,
+          "height": 745,
           "fitsWidth": true
         },
         {
           "id": "skills",
-          "height": 663,
+          "height": 701,
           "fitsWidth": true
         },
         {
           "id": "contact",
-          "height": 707,
+          "height": 724,
           "fitsWidth": true
         }
       ],
@@ -812,8 +819,8 @@
       "headingCheck": {
         "h1Text": "DHANUSH D\nPRABHU",
         "word1Text": "DHANUSH D",
-        "word1Right": 588,
-        "word1Width": 415,
+        "word1Right": 621,
+        "word1Width": 448,
         "word1FitsInside": true,
         "word2FitsInside": true,
         "winW": 1440
@@ -821,37 +828,37 @@
       "sectionsCheck": [
         {
           "id": "home",
-          "height": 661,
+          "height": 809,
           "fitsWidth": true
         },
         {
           "id": "projects",
-          "height": 1875,
+          "height": 1889,
           "fitsWidth": true
         },
         {
           "id": "achievements",
-          "height": 1293,
+          "height": 1309,
           "fitsWidth": true
         },
         {
           "id": "about",
-          "height": 436,
+          "height": 716,
           "fitsWidth": true
         },
         {
           "id": "hackathons",
-          "height": 689,
+          "height": 745,
           "fitsWidth": true
         },
         {
           "id": "skills",
-          "height": 663,
+          "height": 701,
           "fitsWidth": true
         },
         {
           "id": "contact",
-          "height": 707,
+          "height": 724,
           "fitsWidth": true
         }
       ],
@@ -890,7 +897,7 @@
   },
   "caseStudyResults": {
     "avana-v2": {
-      "title": "Avana V2",
+      "title": "AVANA V2",
       "winW": 1440,
       "docW": 1434,
       "hasOverflow": false,
@@ -898,7 +905,7 @@
       "hasSourceLink": true
     },
     "greenops": {
-      "title": "GreenOps",
+      "title": "GREENOPS",
       "winW": 1440,
       "docW": 1434,
       "hasOverflow": false,
@@ -906,7 +913,7 @@
       "hasSourceLink": true
     },
     "little-heartbeat": {
-      "title": "Little Heartbeat",
+      "title": "LITTLE HEARTBEAT",
       "winW": 1440,
       "docW": 1434,
       "hasOverflow": false,

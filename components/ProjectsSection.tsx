@@ -3,6 +3,7 @@ import { Link } from 'react-router-dom';
 import { ArrowUpRight, Github, ExternalLink, Activity, Layers, Radio, Clock, ShieldCheck } from 'lucide-react';
 import { projects } from '../data/projects';
 import ScrollReveal from './ScrollReveal';
+import { EditorialStarburst } from './EditorialAccents';
 
 interface ProjectsSectionProps {
   onNavigate: (id: string) => void;
@@ -14,60 +15,78 @@ const ProjectsSection: React.FC<ProjectsSectionProps> = ({ onNavigate: _onNaviga
   const littleHeartbeat = projects.find(p => p.slug === 'little-heartbeat');
 
   return (
-    <section id="projects" className="w-full px-4 sm:px-8 pt-10 sm:pt-14 md:pt-16 pb-14 sm:pb-20 md:pb-24 bg-[#151515] text-[#FAF7F0] ink-grain scroll-mt-20">
+    <section id="projects" className="w-full px-4 sm:px-8 pt-12 sm:pt-16 md:pt-20 pb-14 sm:pb-20 md:pb-24 bg-[#050505] text-[#F4F3EE] scroll-mt-20 relative">
       <div className="max-w-6xl mx-auto">
-        
-        {/* Section Header */}
-        <ScrollReveal direction="up" distance={16} duration={500}>
-          <div className="flex flex-col md:flex-row md:items-end justify-between gap-3 sm:gap-4 mb-8 sm:mb-12 pb-4 sm:pb-6 border-b border-[#2A2A2A]">
-            <div>
-              <div className="flex items-center gap-2 mb-1.5 sm:mb-2 font-mono text-[11px] sm:text-xs uppercase tracking-widest text-[#F04B16]">
-                <span className="w-2 h-2 rounded-full bg-[#F04B16]" />
-                <span>Selected Works // 2024–2026</span>
+
+        {/* Editorial Section Header with Overlapping Cobalt Starburst & Tilted Pill */}
+        <ScrollReveal direction="up" distance={18} duration={550}>
+          <div className="relative flex flex-col md:flex-row md:items-end justify-between gap-4 mb-10 sm:mb-14 pb-6 border-b border-[#1E1E22]">
+            <div className="relative">
+              {/* Handwritten Script Above */}
+              <span className="font-hand text-2xl sm:text-3xl text-[#F7D917] block -mb-2 ml-8 sm:ml-14 -rotate-3 select-none" aria-hidden="true">
+                production systems
+              </span>
+
+              <div className="relative inline-flex items-center">
+                {/* Electric Cobalt Starburst Behind First Letter */}
+                <EditorialStarburst
+                  color="#3B3BFF"
+                  size={96}
+                  className="-left-6 -top-4 absolute z-0 opacity-90 hidden sm:block"
+                />
+                <h2 className="relative z-10 font-['Anton',sans-serif] text-4xl sm:text-6xl md:text-7xl lg:text-8xl text-[#F4F3EE] tracking-tight uppercase leading-[0.95]">
+                  Selected Works
+                </h2>
               </div>
-              <h2 className="font-display text-3xl sm:text-5xl md:text-7xl lg:text-8xl text-[#FAF7F0] tracking-tight uppercase">
-                Selected Works
-              </h2>
-              <p className="font-serif italic text-sm sm:text-base md:text-lg text-[#8A877F] mt-1">
-                Production architectures, spatial analytics, and distributed telemetry.
-              </p>
+
+              {/* Tilted Vermilion Pill Sticker Overlapping Baseline */}
+              <div className="flex flex-wrap items-center gap-3 mt-2">
+                <span className="inline-block -rotate-2 px-3 py-0.5 rounded-full bg-[#FF3B1D] text-[#050505] font-mono text-[10px] sm:text-xs font-bold uppercase tracking-wider">
+                  ✦ 03 Case Studies ✦
+                </span>
+                <p className="font-serif italic text-sm sm:text-base md:text-lg text-[#8E8E93]">
+                  Production architectures, spatial analytics, and distributed telemetry.
+                </p>
+              </div>
             </div>
-            <div className="text-right hidden md:block font-mono text-xs text-[#8A877F]">
-              <span>[ 03 DISTINCT SYSTEM ARCHITECTURES ]</span>
+
+            <div className="text-right hidden md:block font-mono text-xs text-[#8E8E93]">
+              <span>[ 2024 — 2026 ]</span>
             </div>
           </div>
         </ScrollReveal>
 
-        <div className="space-y-6 sm:space-y-10 md:space-y-16">
-          
+        <div className="space-y-8 sm:space-y-12 md:space-y-16">
+
           {/* ============================================================ */}
-          {/* 1. AVANA V2 — FULL-WIDTH EDITORIAL FLAGSHIP SPREAD            */}
+          {/* 1. AVANA V2 — ASYMMETRICAL FLAGSHIP EDITORIAL SPREAD         */}
           {/* ============================================================ */}
           {avana && (
-            <ScrollReveal direction="up" distance={20} duration={600}>
-              <article className="border border-[#2A2A2A] hover:border-[#F04B16]/60 rounded-xl p-4 sm:p-7 lg:p-10 bg-[#090909] transition-all duration-300 ring-1 ring-[#F04B16]/20">
-                
-                {/* Header Row */}
-                <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 sm:gap-4 mb-4 pb-4 sm:mb-6 sm:pb-6 border-b border-[#2A2A2A]">
+            <ScrollReveal direction="up" distance={22} duration={650}>
+              <article className="relative border border-[#1E1E22] hover:border-[#F7D917]/60 rounded-2xl p-5 sm:p-8 lg:p-10 bg-[#0C0C0E] transition-colors duration-300 overflow-hidden">
+
+                {/* Top Editorial Index & Actions Row */}
+                <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-6 pb-6 border-b border-[#1E1E22]">
                   <div>
-                    <div className="flex flex-wrap items-center gap-2 mb-1.5">
-                      <span className="px-2 py-0.5 rounded-full font-mono text-[10px] sm:text-xs font-bold uppercase bg-[#F04B16] text-[#FAF7F0]">
+                    <div className="flex flex-wrap items-center gap-2 mb-2">
+                      <span className="font-mono text-xs font-bold text-[#F7D917]">01 //</span>
+                      <span className="px-2.5 py-0.5 rounded-full font-mono text-[10px] sm:text-xs font-bold uppercase bg-[#FF3B1D] text-[#050505]">
                         Flagship System
                       </span>
-                      <span className="font-mono text-[10px] sm:text-xs text-[#8A877F]">
+                      <span className="font-mono text-[10px] sm:text-xs text-[#8E8E93]">
                         Geospatial Intelligence & Multi-Agent Dispatch
                       </span>
                     </div>
-                    <h3 className="font-display text-2xl sm:text-4xl lg:text-6xl text-[#FAF7F0] tracking-tight uppercase">
+                    <h3 className="font-['Anton',sans-serif] text-3xl sm:text-5xl lg:text-6xl text-[#F4F3EE] tracking-tight uppercase">
                       {avana.title}
                     </h3>
                   </div>
 
-                  {/* Actions */}
-                  <div className="flex items-center gap-2 sm:gap-3 w-full sm:w-auto mt-1 sm:mt-0">
+                  {/* Pill Action Buttons */}
+                  <div className="flex items-center gap-2.5 w-full sm:w-auto">
                     <Link
                       to={`/project/${avana.slug}`}
-                      className="flex-1 sm:flex-initial px-4 sm:px-5 py-2 sm:py-2.5 bg-[#F04B16] text-[#FAF7F0] hover:bg-[#D93E0D] font-mono text-xs font-bold uppercase tracking-wider rounded transition-colors flex items-center justify-center gap-1.5 cursor-pointer active:scale-95 shadow-md shadow-[#F04B16]/20 min-h-[42px]"
+                      className="flex-1 sm:flex-initial px-5 py-2.5 bg-[#F7D917] text-[#050505] hover:bg-[#FF3B1D] hover:text-[#F4F3EE] font-mono text-xs font-bold uppercase tracking-wider rounded-full transition-colors flex items-center justify-center gap-1.5 cursor-pointer active:scale-95 min-h-[44px]"
                     >
                       <span>Full Case Study</span>
                       <ArrowUpRight className="w-3.5 h-3.5 shrink-0" />
@@ -77,7 +96,7 @@ const ProjectsSection: React.FC<ProjectsSectionProps> = ({ onNavigate: _onNaviga
                         href={avana.githubLink}
                         target="_blank"
                         rel="noopener noreferrer"
-                        className="px-3.5 py-2 sm:py-2.5 rounded border border-[#2A2A2A] hover:border-[#F04B16] text-[#FAF7F0] hover:text-[#F04B16] font-mono text-xs transition-colors flex items-center justify-center gap-1.5 min-h-[42px]"
+                        className="px-4 py-2.5 rounded-full border border-[#27272A] hover:border-[#F7D917] text-[#F4F3EE] hover:text-[#F7D917] font-mono text-xs transition-colors flex items-center justify-center gap-1.5 min-h-[44px]"
                         aria-label="View Avana V2 Source on GitHub"
                       >
                         <Github className="w-4 h-4 shrink-0" />
@@ -87,24 +106,22 @@ const ProjectsSection: React.FC<ProjectsSectionProps> = ({ onNavigate: _onNaviga
                   </div>
                 </div>
 
-                {/* Narrative & Architecture Blueprint Grid */}
+                {/* Narrative & Bento Architecture Grid */}
                 <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-8 items-start">
-                  
-                  {/* Left Column: Concept & Tech Chips */}
-                  <div className="lg:col-span-5 space-y-3 sm:space-y-4">
-                    <p className="font-sans text-xs sm:text-sm md:text-base text-[#FAF7F0]/90 leading-relaxed font-normal">
+                  <div className="lg:col-span-5 space-y-4">
+                    <p className="font-sans text-xs sm:text-sm md:text-base text-[#F4F3EE]/85 leading-relaxed">
                       Multi-agent emergency dispatch engine synthesizing unstructured incident reports into prioritized relief corridors with sub-second geospatial lookups.
                     </p>
 
                     <div>
-                      <span className="font-mono text-[10px] sm:text-xs uppercase tracking-wider text-[#8A877F] font-bold block mb-1.5">
+                      <span className="font-mono text-[10px] sm:text-xs uppercase tracking-wider text-[#8E8E93] font-bold block mb-2">
                         Core Technologies
                       </span>
                       <div className="flex flex-wrap gap-1.5">
                         {['Python', 'FastAPI', 'PostGIS', 'Docker', 'Gemini AI'].map((tech) => (
                           <span
                             key={tech}
-                            className="font-mono text-[10px] sm:text-xs text-[#FAF7F0] bg-[#151515] px-2 py-0.5 sm:px-2.5 sm:py-1 rounded border border-[#2A2A2A]"
+                            className="font-mono text-[10px] sm:text-xs text-[#F4F3EE] bg-[#050505] px-2.5 py-1 rounded-full border border-[#27272A]"
                           >
                             {tech}
                           </span>
@@ -112,67 +129,65 @@ const ProjectsSection: React.FC<ProjectsSectionProps> = ({ onNavigate: _onNaviga
                       </div>
                     </div>
 
-                    <div className="flex items-center gap-1.5 text-[11px] font-mono text-[#8A877F] pt-1">
-                      <ShieldCheck className="w-3.5 h-3.5 text-[#F04B16] shrink-0" />
+                    <div className="flex items-center gap-2 text-xs font-mono text-[#F7D917] pt-1">
+                      <ShieldCheck className="w-4 h-4 shrink-0" />
                       <span>Top 5 National AI Hackathon Finalist</span>
                     </div>
                   </div>
 
-                  {/* Right Column: Embedded Architecture Visualization */}
-                  <div className="lg:col-span-7 bg-[#151515] border border-[#2A2A2A] rounded-xl p-3.5 sm:p-5 space-y-2.5 sm:space-y-3">
-                    <div className="flex items-center justify-between pb-2 border-b border-[#2A2A2A]">
-                      <span className="font-mono text-[10px] sm:text-xs uppercase tracking-wider text-[#FAF7F0] font-bold flex items-center gap-1.5">
-                        <Layers className="w-3.5 h-3.5 text-[#F04B16]" />
+                  {/* Right Column: Bento Pipeline Architecture */}
+                  <div className="lg:col-span-7 bg-[#050505] border border-[#1E1E22] rounded-xl p-4 sm:p-5 space-y-3">
+                    <div className="flex items-center justify-between pb-2.5 border-b border-[#1E1E22]">
+                      <span className="font-mono text-[10px] sm:text-xs uppercase tracking-wider text-[#F4F3EE] font-bold flex items-center gap-1.5">
+                        <Layers className="w-3.5 h-3.5 text-[#F7D917]" />
                         <span>System Pipeline Architecture</span>
                       </span>
-                      <span className="font-mono text-[10px] sm:text-[11px] text-[#F04B16] font-semibold">FastAPI × PostGIS</span>
+                      <span className="font-mono text-[10px] sm:text-[11px] text-[#FF3B1D] font-semibold">FastAPI × PostGIS</span>
                     </div>
 
-                    <div className="grid grid-cols-1 sm:grid-cols-2 gap-2 text-xs">
-                      <div className="p-2.5 sm:p-3 rounded-lg bg-[#090909] border border-[#2A2A2A] space-y-0.5">
-                        <div className="flex items-center justify-between text-[#FAF7F0] font-medium">
-                          <span className="font-serif">01. Ingestion</span>
-                          <span className="font-mono text-[#8A877F] text-[9px] sm:text-[10px]">REST API</span>
+                    <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5 text-xs">
+                      <div className="p-3 rounded-lg bg-[#0C0C0E] border border-[#1E1E22] space-y-1">
+                        <div className="flex items-center justify-between text-[#F4F3EE] font-medium">
+                          <span className="font-serif text-sm">01. Ingestion</span>
+                          <span className="font-mono text-[#F7D917] text-[9px] sm:text-[10px]">REST API</span>
                         </div>
-                        <p className="font-sans text-[#8A877F] text-[10px] sm:text-[11px] leading-snug">
+                        <p className="font-sans text-[#8E8E93] text-[10px] sm:text-[11px] leading-snug">
                           Async endpoints ingest unstructured incident reports and alerts.
                         </p>
                       </div>
 
-                      <div className="p-2.5 sm:p-3 rounded-lg bg-[#090909] border border-[#2A2A2A] space-y-0.5">
-                        <div className="flex items-center justify-between text-[#FAF7F0] font-medium">
-                          <span className="font-serif">02. AI Normalization</span>
-                          <span className="font-mono text-[#8A877F] text-[9px] sm:text-[10px]">Gemini AI</span>
+                      <div className="p-3 rounded-lg bg-[#0C0C0E] border border-[#1E1E22] space-y-1">
+                        <div className="flex items-center justify-between text-[#F4F3EE] font-medium">
+                          <span className="font-serif text-sm">02. AI Normalization</span>
+                          <span className="font-mono text-[#F7D917] text-[9px] sm:text-[10px]">Gemini AI</span>
                         </div>
-                        <p className="font-sans text-[#8A877F] text-[10px] sm:text-[11px] leading-snug">
+                        <p className="font-sans text-[#8E8E93] text-[10px] sm:text-[11px] leading-snug">
                           Multi-agent pipeline extracts severity scores and coordinates.
                         </p>
                       </div>
 
-                      <div className="p-2.5 sm:p-3 rounded-lg bg-[#090909] border border-[#2A2A2A] space-y-0.5">
-                        <div className="flex items-center justify-between text-[#FAF7F0] font-medium">
-                          <span className="font-serif">03. Spatial Indexing</span>
-                          <span className="font-mono text-[#8A877F] text-[9px] sm:text-[10px]">PostGIS R-Tree</span>
+                      <div className="p-3 rounded-lg bg-[#0C0C0E] border border-[#1E1E22] space-y-1">
+                        <div className="flex items-center justify-between text-[#F4F3EE] font-medium">
+                          <span className="font-serif text-sm">03. Spatial Indexing</span>
+                          <span className="font-mono text-[#FF3B1D] text-[9px] sm:text-[10px]">PostGIS R-Tree</span>
                         </div>
-                        <p className="font-sans text-[#8A877F] text-[10px] sm:text-[11px] leading-snug">
+                        <p className="font-sans text-[#8E8E93] text-[10px] sm:text-[11px] leading-snug">
                           GIST geometry index executes sub-second radius proximity queries.
                         </p>
                       </div>
 
-                      <div className="p-2.5 sm:p-3 rounded-lg bg-[#090909] border border-[#2A2A2A] space-y-0.5">
-                        <div className="flex items-center justify-between text-[#FAF7F0] font-medium">
-                          <span className="font-serif">04. Dispatch Corridors</span>
-                          <span className="font-mono text-[#8A877F] text-[9px] sm:text-[10px]">Leaflet / Vectors</span>
+                      <div className="p-3 rounded-lg bg-[#0C0C0E] border border-[#1E1E22] space-y-1">
+                        <div className="flex items-center justify-between text-[#F4F3EE] font-medium">
+                          <span className="font-serif text-sm">04. Dispatch Corridors</span>
+                          <span className="font-mono text-[#10B981] text-[9px] sm:text-[10px]">Leaflet / Vectors</span>
                         </div>
-                        <p className="font-sans text-[#8A877F] text-[10px] sm:text-[11px] leading-snug">
+                        <p className="font-sans text-[#8E8E93] text-[10px] sm:text-[11px] leading-snug">
                           Renders dynamic safety density heatmaps and safe route guidance.
                         </p>
                       </div>
                     </div>
                   </div>
-
                 </div>
-
               </article>
             </ScrollReveal>
           )}
@@ -181,50 +196,91 @@ const ProjectsSection: React.FC<ProjectsSectionProps> = ({ onNavigate: _onNaviga
           {/* 2. GREENOPS — INFRASTRUCTURE & TELEMETRY PRESENTATION        */}
           {/* ============================================================ */}
           {greenops && (
-            <ScrollReveal direction="up" distance={20} duration={600}>
-              <article className="border border-[#2A2A2A] hover:border-[#F04B16]/60 rounded-xl p-4 sm:p-7 lg:p-10 bg-[#090909] transition-all duration-300">
+            <ScrollReveal direction="up" distance={22} duration={650}>
+              <article className="border border-[#1E1E22] hover:border-[#10B981]/60 rounded-2xl p-5 sm:p-8 lg:p-10 bg-[#0C0C0E] transition-colors duration-300">
                 <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-8 items-start">
-                  
-                  {/* Left Column */}
-                  <div className="lg:col-span-5 space-y-3 sm:space-y-4">
+
+                  {/* Left: Visual Lifecycle State Machine Diagram (Alternating Asymmetric Order on Desktop) */}
+                  <div className="lg:col-span-7 order-2 lg:order-1 bg-[#050505] border border-[#1E1E22] rounded-xl p-4 sm:p-5 space-y-3">
+                    <div className="flex items-center justify-between pb-2.5 border-b border-[#1E1E22]">
+                      <span className="font-mono text-[10px] sm:text-xs uppercase tracking-wider text-[#F4F3EE] font-bold flex items-center gap-1.5">
+                        <Activity className="w-3.5 h-3.5 text-[#10B981]" />
+                        <span>Machine Lifecycle State Machine</span>
+                      </span>
+                      <span className="font-mono text-[10px] sm:text-[11px] text-[#8E8E93]">Heartbeat: 30s</span>
+                    </div>
+
+                    <div className="grid grid-cols-3 gap-2 text-center">
+                      <div className="p-2.5 sm:p-3 rounded-lg bg-[#0C0C0E] border border-[#10B981]/40">
+                        <div className="w-2 h-2 rounded-full bg-[#10B981] mx-auto mb-1 animate-pulse" />
+                        <span className="font-mono text-[11px] sm:text-xs font-bold text-[#10B981] block">ACTIVE</span>
+                        <span className="font-sans text-[9px] sm:text-[10px] text-[#8E8E93]">Full Utilization</span>
+                      </div>
+
+                      <div className="p-2.5 sm:p-3 rounded-lg bg-[#0C0C0E] border border-[#F7D917]/40">
+                        <div className="w-2 h-2 rounded-full bg-[#F7D917] mx-auto mb-1" />
+                        <span className="font-mono text-[11px] sm:text-xs font-bold text-[#F7D917] block">IDLE</span>
+                        <span className="font-sans text-[9px] sm:text-[10px] text-[#8E8E93]">Waste Tracking</span>
+                      </div>
+
+                      <div className="p-2.5 sm:p-3 rounded-lg bg-[#0C0C0E] border border-[#27272A]">
+                        <div className="w-2 h-2 rounded-full bg-[#8E8E93] mx-auto mb-1" />
+                        <span className="font-mono text-[11px] sm:text-xs font-bold text-[#8E8E93] block">OFFLINE</span>
+                        <span className="font-sans text-[9px] sm:text-[10px] text-[#8E8E93]">De-allocated</span>
+                      </div>
+                    </div>
+
+                    <div className="p-3 rounded-lg bg-[#0C0C0E] border border-[#1E1E22] flex flex-wrap items-center justify-between gap-2 text-[11px] sm:text-xs font-mono">
+                      <div>
+                        <span className="text-[#8E8E93] block text-[9px] sm:text-[10px]">AUTH PROTOCOL</span>
+                        <span className="text-[#F4F3EE] font-semibold">JWT Bearer</span>
+                      </div>
+                      <div>
+                        <span className="text-[#8E8E93] block text-[9px] sm:text-[10px]">INGESTION LATENCY</span>
+                        <span className="text-[#F4F3EE] font-semibold">&lt; 15ms</span>
+                      </div>
+                      <div>
+                        <span className="text-[#8E8E93] block text-[9px] sm:text-[10px]">ENERGY SAVINGS</span>
+                        <span className="text-[#10B981] font-bold">Auto-Scaling</span>
+                      </div>
+                    </div>
+                  </div>
+
+                  {/* Right: Narrative & Actions */}
+                  <div className="lg:col-span-5 order-1 lg:order-2 space-y-3 sm:space-y-4">
                     <div className="flex flex-wrap items-center gap-2">
-                      <span className="px-2 py-0.5 rounded-full font-mono text-[10px] sm:text-xs font-bold uppercase bg-[#F04B16] text-[#FAF7F0]">
+                      <span className="font-mono text-xs font-bold text-[#10B981]">02 //</span>
+                      <span className="px-2.5 py-0.5 rounded-full font-mono text-[10px] sm:text-xs font-bold uppercase bg-[#10B981] text-[#050505]">
                         1st Place Winner
                       </span>
-                      <span className="font-mono text-[10px] sm:text-xs text-[#8A877F]">
+                      <span className="font-mono text-[10px] sm:text-xs text-[#8E8E93]">
                         Telemetry & Energy State Machine
                       </span>
                     </div>
 
-                    <h3 className="font-display text-2xl sm:text-4xl lg:text-5xl text-[#FAF7F0] tracking-tight uppercase">
+                    <h3 className="font-['Anton',sans-serif] text-3xl sm:text-4xl lg:text-5xl text-[#F4F3EE] tracking-tight uppercase">
                       {greenops.title}
                     </h3>
 
-                    <p className="font-sans text-xs sm:text-sm md:text-base text-[#FAF7F0]/90 leading-relaxed font-normal">
+                    <p className="font-sans text-xs sm:text-sm md:text-base text-[#F4F3EE]/85 leading-relaxed">
                       Telemetry aggregation platform analyzing workload lifecycle states and heartbeats to calculate idle energy waste and automate compute scaling.
                     </p>
 
-                    <div>
-                      <span className="font-mono text-[10px] sm:text-xs uppercase tracking-wider text-[#8A877F] font-bold block mb-1.5">
-                        Core Technologies
-                      </span>
-                      <div className="flex flex-wrap gap-1.5">
-                        {['Python', 'FastAPI', 'PostgreSQL', 'Docker', 'TimescaleDB'].map((tech) => (
-                          <span
-                            key={tech}
-                            className="font-mono text-[10px] sm:text-xs text-[#FAF7F0] bg-[#151515] px-2 py-0.5 sm:px-2.5 sm:py-1 rounded border border-[#2A2A2A]"
-                          >
-                            {tech}
-                          </span>
-                        ))}
-                      </div>
+                    <div className="flex flex-wrap gap-1.5">
+                      {['Python', 'FastAPI', 'PostgreSQL', 'Docker', 'TimescaleDB'].map((tech) => (
+                        <span
+                          key={tech}
+                          className="font-mono text-[10px] sm:text-xs text-[#F4F3EE] bg-[#050505] px-2.5 py-1 rounded-full border border-[#27272A]"
+                        >
+                          {tech}
+                        </span>
+                      ))}
                     </div>
 
-                    {/* Actions */}
-                    <div className="flex items-center gap-2 sm:gap-3 w-full sm:w-auto pt-1">
+                    <div className="flex items-center gap-2.5 w-full sm:w-auto pt-1">
                       <Link
                         to={`/project/${greenops.slug}`}
-                        className="flex-1 sm:flex-initial px-4 sm:px-5 py-2 sm:py-2.5 bg-[#F04B16] text-[#FAF7F0] hover:bg-[#D93E0D] font-mono text-xs font-bold uppercase tracking-wider rounded transition-colors flex items-center justify-center gap-1.5 cursor-pointer active:scale-95 shadow-md shadow-[#F04B16]/20 min-h-[42px]"
+                        className="flex-1 sm:flex-initial px-5 py-2.5 bg-[#F7D917] text-[#050505] hover:bg-[#10B981] font-mono text-xs font-bold uppercase tracking-wider rounded-full transition-colors flex items-center justify-center gap-1.5 cursor-pointer active:scale-95 min-h-[44px]"
                       >
                         <span>Case Study</span>
                         <ArrowUpRight className="w-3.5 h-3.5 shrink-0" />
@@ -235,60 +291,12 @@ const ProjectsSection: React.FC<ProjectsSectionProps> = ({ onNavigate: _onNaviga
                           href={greenops.githubLink}
                           target="_blank"
                           rel="noopener noreferrer"
-                          className="px-3.5 py-2 sm:py-2.5 rounded border border-[#2A2A2A] hover:border-[#F04B16] text-[#FAF7F0] hover:text-[#F04B16] font-mono text-xs transition-colors flex items-center justify-center gap-1.5 min-h-[42px]"
+                          className="px-4 py-2.5 rounded-full border border-[#27272A] hover:border-[#F7D917] text-[#F4F3EE] hover:text-[#F7D917] font-mono text-xs transition-colors flex items-center justify-center gap-1.5 min-h-[44px]"
                         >
                           <Github className="w-4 h-4 shrink-0" />
                           <span>Source</span>
                         </a>
                       )}
-                    </div>
-                  </div>
-
-                  {/* Right Column: Visual Lifecycle State Machine Diagram */}
-                  <div className="lg:col-span-7 bg-[#151515] border border-[#2A2A2A] rounded-xl p-3.5 sm:p-5 space-y-3">
-                    <div className="flex items-center justify-between pb-2 border-b border-[#2A2A2A]">
-                      <span className="font-mono text-[10px] sm:text-xs uppercase tracking-wider text-[#FAF7F0] font-bold flex items-center gap-1.5">
-                        <Activity className="w-3.5 h-3.5 text-[#F04B16]" />
-                        <span>Machine Lifecycle State Machine</span>
-                      </span>
-                      <span className="font-mono text-[10px] sm:text-[11px] text-[#8A877F]">Heartbeat: 30s</span>
-                    </div>
-
-                    {/* State Transition Nodes */}
-                    <div className="grid grid-cols-3 gap-2 text-center">
-                      <div className="p-2 sm:p-3 rounded-lg bg-[#090909] border border-emerald-500/40">
-                        <div className="w-1.5 h-1.5 sm:w-2 sm:h-2 rounded-full bg-emerald-400 mx-auto mb-1 animate-pulse" />
-                        <span className="font-mono text-[11px] sm:text-xs font-bold text-emerald-400 block">ACTIVE</span>
-                        <span className="font-sans text-[9px] sm:text-[10px] text-[#8A877F]">Full Utilization</span>
-                      </div>
-
-                      <div className="p-2 sm:p-3 rounded-lg bg-[#090909] border border-amber-500/40">
-                        <div className="w-1.5 h-1.5 sm:w-2 sm:h-2 rounded-full bg-amber-400 mx-auto mb-1" />
-                        <span className="font-mono text-[11px] sm:text-xs font-bold text-amber-400 block">IDLE</span>
-                        <span className="font-sans text-[9px] sm:text-[10px] text-[#8A877F]">Waste Tracking</span>
-                      </div>
-
-                      <div className="p-2 sm:p-3 rounded-lg bg-[#090909] border border-[#2A2A2A]">
-                        <div className="w-1.5 h-1.5 sm:w-2 sm:h-2 rounded-full bg-zinc-600 mx-auto mb-1" />
-                        <span className="font-mono text-[11px] sm:text-xs font-bold text-zinc-400 block">OFFLINE</span>
-                        <span className="font-sans text-[9px] sm:text-[10px] text-[#8A877F]">De-allocated</span>
-                      </div>
-                    </div>
-
-                    {/* Telemetry Metrics Bar */}
-                    <div className="p-2.5 sm:p-3 rounded-lg bg-[#090909] border border-[#2A2A2A] flex flex-wrap items-center justify-between gap-2 text-[11px] sm:text-xs font-mono">
-                      <div>
-                        <span className="text-[#8A877F] block text-[9px] sm:text-[10px]">AUTH PROTOCOL</span>
-                        <span className="text-[#FAF7F0] font-semibold">JWT Bearer</span>
-                      </div>
-                      <div>
-                        <span className="text-[#8A877F] block text-[9px] sm:text-[10px]">INGESTION LATENCY</span>
-                        <span className="text-[#FAF7F0] font-semibold">&lt; 15ms</span>
-                      </div>
-                      <div>
-                        <span className="text-[#8A877F] block text-[9px] sm:text-[10px]">ENERGY SAVINGS</span>
-                        <span className="text-[#F04B16] font-bold">Auto-Scaling</span>
-                      </div>
                     </div>
                   </div>
 
@@ -301,50 +309,44 @@ const ProjectsSection: React.FC<ProjectsSectionProps> = ({ onNavigate: _onNaviga
           {/* 3. LITTLE HEARTBEAT — 24-HR SPRINT & REAL-TIME WEBSOCKETS    */}
           {/* ============================================================ */}
           {littleHeartbeat && (
-            <ScrollReveal direction="up" distance={20} duration={600}>
-              <article className="border border-[#2A2A2A] hover:border-[#F04B16]/60 rounded-xl p-4 sm:p-7 lg:p-10 bg-[#090909] transition-all duration-300">
+            <ScrollReveal direction="up" distance={22} duration={650}>
+              <article className="border border-[#1E1E22] hover:border-[#3B3BFF]/70 rounded-2xl p-5 sm:p-8 lg:p-10 bg-[#0C0C0E] transition-colors duration-300">
                 <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-8 items-start">
-                  
-                  {/* Left Column */}
+
                   <div className="lg:col-span-5 space-y-3 sm:space-y-4">
                     <div className="flex flex-wrap items-center gap-2">
-                      <span className="px-2 py-0.5 rounded-full font-mono text-[10px] sm:text-xs font-bold uppercase bg-[#F04B16] text-[#FAF7F0]">
+                      <span className="font-mono text-xs font-bold text-[#3B3BFF]">03 //</span>
+                      <span className="px-2.5 py-0.5 rounded-full font-mono text-[10px] sm:text-xs font-bold uppercase bg-[#3B3BFF] text-[#F4F3EE]">
                         Runner-Up Honors
                       </span>
-                      <span className="font-mono text-[10px] sm:text-xs text-[#8A877F]">
+                      <span className="font-mono text-[10px] sm:text-xs text-[#8E8E93]">
                         24-Hour Hackathon Delivery
                       </span>
                     </div>
 
-                    <h3 className="font-display text-2xl sm:text-4xl lg:text-5xl text-[#FAF7F0] tracking-tight uppercase">
+                    <h3 className="font-['Anton',sans-serif] text-3xl sm:text-4xl lg:text-5xl text-[#F4F3EE] tracking-tight uppercase">
                       {littleHeartbeat.title}
                     </h3>
 
-                    <p className="font-sans text-xs sm:text-sm md:text-base text-[#FAF7F0]/90 leading-relaxed font-normal">
+                    <p className="font-sans text-xs sm:text-sm md:text-base text-[#F4F3EE]/85 leading-relaxed">
                       Emergency triage coordination platform with real-time websocket messaging and automated incident severity classification built under 24-hour hackathon constraints.
                     </p>
 
-                    <div>
-                      <span className="font-mono text-[10px] sm:text-xs uppercase tracking-wider text-[#8A877F] font-bold block mb-1.5">
-                        Core Technologies
-                      </span>
-                      <div className="flex flex-wrap gap-1.5">
-                        {['React', 'Express.js', 'Supabase', 'Gemini AI', 'WebSockets'].map((tech) => (
-                          <span
-                            key={tech}
-                            className="font-mono text-[10px] sm:text-xs text-[#FAF7F0] bg-[#151515] px-2 py-0.5 sm:px-2.5 sm:py-1 rounded border border-[#2A2A2A]"
-                          >
-                            {tech}
-                          </span>
-                        ))}
-                      </div>
+                    <div className="flex flex-wrap gap-1.5">
+                      {['React', 'Express.js', 'Supabase', 'Gemini AI', 'WebSockets'].map((tech) => (
+                        <span
+                          key={tech}
+                          className="font-mono text-[10px] sm:text-xs text-[#F4F3EE] bg-[#050505] px-2.5 py-1 rounded-full border border-[#27272A]"
+                        >
+                          {tech}
+                        </span>
+                      ))}
                     </div>
 
-                    {/* Actions */}
-                    <div className="flex items-center gap-2 sm:gap-3 w-full sm:w-auto pt-1">
+                    <div className="flex items-center gap-2.5 w-full sm:w-auto pt-1">
                       <Link
                         to={`/project/${littleHeartbeat.slug}`}
-                        className="flex-1 sm:flex-initial px-4 sm:px-5 py-2 sm:py-2.5 bg-[#F04B16] text-[#FAF7F0] hover:bg-[#D93E0D] font-mono text-xs font-bold uppercase tracking-wider rounded transition-colors flex items-center justify-center gap-1.5 cursor-pointer active:scale-95 shadow-md shadow-[#F04B16]/20 min-h-[42px]"
+                        className="flex-1 sm:flex-initial px-5 py-2.5 bg-[#F7D917] text-[#050505] hover:bg-[#3B3BFF] hover:text-[#F4F3EE] font-mono text-xs font-bold uppercase tracking-wider rounded-full transition-colors flex items-center justify-center gap-1.5 cursor-pointer active:scale-95 min-h-[44px]"
                       >
                         <span>Case Study</span>
                         <ArrowUpRight className="w-3.5 h-3.5 shrink-0" />
@@ -355,7 +357,7 @@ const ProjectsSection: React.FC<ProjectsSectionProps> = ({ onNavigate: _onNaviga
                           href={littleHeartbeat.githubLink}
                           target="_blank"
                           rel="noopener noreferrer"
-                          className="px-3.5 py-2 sm:py-2.5 rounded border border-[#2A2A2A] hover:border-[#F04B16] text-[#FAF7F0] hover:text-[#F04B16] font-mono text-xs transition-colors flex items-center justify-center gap-1.5 min-h-[42px]"
+                          className="px-4 py-2.5 rounded-full border border-[#27272A] hover:border-[#F7D917] text-[#F4F3EE] hover:text-[#F7D917] font-mono text-xs transition-colors flex items-center justify-center gap-1.5 min-h-[44px]"
                         >
                           <Github className="w-4 h-4 shrink-0" />
                           <span>Source</span>
@@ -365,54 +367,53 @@ const ProjectsSection: React.FC<ProjectsSectionProps> = ({ onNavigate: _onNaviga
                   </div>
 
                   {/* Right Column: Simulated Real-Time Triage Interface Preview */}
-                  <div className="lg:col-span-7 bg-[#151515] border border-[#2A2A2A] rounded-xl p-3.5 sm:p-5 space-y-2.5 sm:space-y-3">
-                    <div className="flex items-center justify-between pb-2 border-b border-[#2A2A2A]">
-                      <span className="font-mono text-[10px] sm:text-xs uppercase tracking-wider text-[#FAF7F0] font-bold flex items-center gap-1.5">
-                        <Radio className="w-3.5 h-3.5 text-[#F04B16]" />
+                  <div className="lg:col-span-7 bg-[#050505] border border-[#1E1E22] rounded-xl p-4 sm:p-5 space-y-3">
+                    <div className="flex items-center justify-between pb-2.5 border-b border-[#1E1E22]">
+                      <span className="font-mono text-[10px] sm:text-xs uppercase tracking-wider text-[#F4F3EE] font-bold flex items-center gap-1.5">
+                        <Radio className="w-3.5 h-3.5 text-[#FF3B1D]" />
                         <span>Real-Time Triage Channel</span>
                       </span>
-                      <span className="font-mono text-[10px] sm:text-[11px] text-emerald-400 flex items-center gap-1 font-semibold">
-                        <span className="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse" />
+                      <span className="font-mono text-[10px] sm:text-[11px] text-[#10B981] flex items-center gap-1 font-semibold">
+                        <span className="w-1.5 h-1.5 rounded-full bg-[#10B981] animate-pulse" />
                         WebSocket Live
                       </span>
                     </div>
 
-                    {/* Simulated Triage Cards */}
                     <div className="space-y-2 text-xs">
-                      <div className="p-2.5 sm:p-3 rounded-lg bg-[#090909] border border-[#F04B16]/40 flex items-start justify-between gap-2.5">
+                      <div className="p-3 rounded-lg bg-[#0C0C0E] border border-[#FF3B1D]/50 flex items-start justify-between gap-2.5">
                         <div className="space-y-0.5">
                           <div className="flex items-center gap-1.5">
-                            <span className="px-1.5 py-0.2 rounded text-[9px] font-mono font-bold uppercase bg-[#F04B16] text-[#FAF7F0]">
+                            <span className="px-1.5 py-0.5 rounded text-[9px] font-mono font-bold uppercase bg-[#FF3B1D] text-[#050505]">
                               URGENT
                             </span>
-                            <span className="font-serif font-semibold text-[#FAF7F0] text-xs">Medical Response Unit Needed</span>
+                            <span className="font-serif font-semibold text-[#F4F3EE] text-xs sm:text-sm">Medical Response Unit Needed</span>
                           </div>
-                          <p className="font-sans text-[#8A877F] text-[10px] sm:text-[11px]">
+                          <p className="font-sans text-[#8E8E93] text-[10px] sm:text-[11px]">
                             AI Triage flagged high-severity keywords and dispatched alert.
                           </p>
                         </div>
-                        <span className="font-mono text-[9px] sm:text-[10px] text-[#8A877F] shrink-0">Now</span>
+                        <span className="font-mono text-[9px] sm:text-[10px] text-[#8E8E93] shrink-0">Now</span>
                       </div>
 
-                      <div className="p-2.5 sm:p-3 rounded-lg bg-[#090909] border border-[#2A2A2A] flex items-start justify-between gap-2.5">
+                      <div className="p-3 rounded-lg bg-[#0C0C0E] border border-[#1E1E22] flex items-start justify-between gap-2.5">
                         <div className="space-y-0.5">
                           <div className="flex items-center gap-1.5">
-                            <span className="px-1.5 py-0.2 rounded text-[9px] font-mono font-bold uppercase bg-zinc-800 text-zinc-300">
+                            <span className="px-1.5 py-0.5 rounded text-[9px] font-mono font-bold uppercase bg-[#27272A] text-[#F4F3EE]">
                               NORMAL
                             </span>
-                            <span className="font-serif font-semibold text-[#FAF7F0] text-xs">Shelter Logistics</span>
+                            <span className="font-serif font-semibold text-[#F4F3EE] text-xs sm:text-sm">Shelter Logistics</span>
                           </div>
-                          <p className="font-sans text-[#8A877F] text-[10px] sm:text-[11px]">
+                          <p className="font-sans text-[#8E8E93] text-[10px] sm:text-[11px]">
                             Categorized under community inventory support by Gemini parser.
                           </p>
                         </div>
-                        <span className="font-mono text-[9px] sm:text-[10px] text-[#8A877F] shrink-0">2m</span>
+                        <span className="font-mono text-[9px] sm:text-[10px] text-[#8E8E93] shrink-0">2m</span>
                       </div>
                     </div>
 
-                    <div className="pt-1 flex items-center justify-between text-[10px] sm:text-[11px] font-mono text-[#8A877F]">
+                    <div className="pt-1 flex items-center justify-between text-[10px] sm:text-[11px] font-mono text-[#8E8E93]">
                       <span className="flex items-center gap-1">
-                        <Clock className="w-3 h-3 text-[#F04B16]" />
+                        <Clock className="w-3 h-3 text-[#F7D917]" />
                         <span>Sprint: 24 Hours</span>
                       </span>
                       <span>GMIT Davangere Hackathon</span>
@@ -428,16 +429,16 @@ const ProjectsSection: React.FC<ProjectsSectionProps> = ({ onNavigate: _onNaviga
 
         {/* GitHub Colophon Link */}
         <ScrollReveal delay={100} direction="up" distance={14} duration={500}>
-          <div className="mt-8 sm:mt-12 pt-4 sm:pt-6 border-t border-[#2A2A2A] flex flex-col sm:flex-row justify-between items-center gap-2 font-mono text-xs text-[#8A877F]">
+          <div className="mt-10 sm:mt-14 pt-5 border-t border-[#1E1E22] flex flex-col sm:flex-row justify-between items-center gap-2 font-mono text-xs text-[#8E8E93]">
             <span>More architectural repositories on GitHub</span>
             <a
               href="https://github.com/iamdevdhanush"
               target="_blank"
               rel="noopener noreferrer"
-              className="text-[#FAF7F0] hover:text-[#F04B16] transition-colors flex items-center gap-1.5 font-bold min-h-[44px]"
+              className="text-[#F4F3EE] hover:text-[#F7D917] transition-colors flex items-center gap-1.5 font-bold min-h-[44px]"
             >
               <span>github.com/iamdevdhanush</span>
-              <ExternalLink className="w-3.5 h-3.5 text-[#F04B16]" />
+              <ExternalLink className="w-3.5 h-3.5 text-[#F7D917]" />
             </a>
           </div>
         </ScrollReveal>

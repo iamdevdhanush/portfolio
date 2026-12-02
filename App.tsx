@@ -61,7 +61,7 @@ export default function App() {
   }, [isCmdOpen, performSafeNavigation]);
 
   return (
-    <div className="min-h-screen bg-[#F1EBDD] text-[#151515] relative font-sans overflow-x-hidden selection:bg-[#F04B16] selection:text-[#FAF7F0]">
+    <div className="min-h-screen bg-[#050505] text-[#F4F3EE] relative font-sans overflow-x-hidden selection:bg-[#F7D917] selection:text-[#050505]">
       {showBlobs && <Background />}
 
       <Navbar
@@ -98,10 +98,10 @@ export default function App() {
 
 function NavigateToHome() {
   return (
-    <div className="max-w-4xl mx-auto px-6 pt-36 pb-20 relative z-10 text-center text-[#8A877F]">
-      <h1 className="font-serif text-3xl font-bold text-[#151515] mb-3">Page Not Found</h1>
+    <div className="max-w-4xl mx-auto px-6 pt-36 pb-20 relative z-10 text-center text-[#8E8E93]">
+      <h1 className="font-serif text-3xl font-bold text-[#F4F3EE] mb-3">Page Not Found</h1>
       <p className="font-sans text-sm mb-6">The requested resource could not be resolved.</p>
-      <a href="/" className="px-6 py-3 bg-[#151515] text-[#FAF7F0] hover:bg-[#F04B16] font-mono text-xs font-bold uppercase rounded-lg transition-colors inline-block">
+      <a href="/" className="px-6 py-3 bg-[#F7D917] text-[#050505] hover:bg-[#FF3B1D] hover:text-[#F4F3EE] font-mono text-xs font-bold uppercase rounded-full transition-colors inline-block">
         Return to Home
       </a>
     </div>

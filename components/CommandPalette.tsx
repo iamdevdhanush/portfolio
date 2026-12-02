@@ -82,22 +82,22 @@ const CommandPalette: React.FC<CommandPaletteProps> = ({ isOpen, onClose, onNavi
   return (
     <div className="fixed inset-0 z-50 flex items-start justify-center pt-[12vh] px-4">
       <div className="absolute inset-0 bg-[#090909]/80 backdrop-blur-md animate-modal-backdrop" onClick={onClose} aria-hidden="true" />
-      <div className="relative w-full max-w-xl bg-[#FAF7F0] border border-[#E2DAC8] rounded-2xl shadow-2xl overflow-hidden animate-modal-enter text-[#151515] paper-grain">
+      <div className="relative w-full max-w-xl bg-[#0C0C0E] border border-[#27272A] rounded-2xl shadow-2xl overflow-hidden animate-modal-enter text-[#F4F3EE]">
         
         {/* Search Input Bar */}
-        <div className="flex items-center px-4 py-3.5 border-b border-[#E2DAC8] bg-[#F1EBDD]/60">
-          <Search className="w-4 h-4 text-[#F04B16] mr-3 shrink-0" />
+        <div className="flex items-center px-4 py-3.5 border-b border-[#1E1E22] bg-[#050505]">
+          <Search className="w-4 h-4 text-[#F7D917] mr-3 shrink-0" />
           <input
             autoFocus
             type="text"
             placeholder="Type a command or jump to section..."
-            className="flex-1 bg-transparent border-none outline-none text-[#151515] placeholder-[#8A877F] text-sm font-mono h-6"
+            className="flex-1 bg-transparent border-none outline-none text-[#F4F3EE] placeholder-[#8E8E93] text-sm font-mono h-6"
             value={searchQuery}
             onChange={(e) => setSearchQuery(e.target.value)}
           />
-          <div className="hidden sm:flex items-center gap-2 text-[10px] text-[#8A877F] font-mono">
-            <span className="bg-[#FAF7F0] px-1.5 py-0.5 rounded border border-[#E2DAC8]">↑</span>
-            <span className="bg-[#FAF7F0] px-1.5 py-0.5 rounded border border-[#E2DAC8]">↓</span>
+          <div className="hidden sm:flex items-center gap-2 text-[10px] text-[#8E8E93] font-mono">
+            <span className="bg-[#0C0C0E] px-1.5 py-0.5 rounded border border-[#27272A]">↑</span>
+            <span className="bg-[#0C0C0E] px-1.5 py-0.5 rounded border border-[#27272A]">↓</span>
             <span>navigate</span>
           </div>
         </div>
@@ -107,7 +107,7 @@ const CommandPalette: React.FC<CommandPaletteProps> = ({ isOpen, onClose, onNavi
           {filteredItems.map((item, idx) => {
             if (item.type === 'header') {
               return (
-                <div key={idx} className="px-3 py-1.5 text-[10px] font-mono uppercase tracking-widest text-[#8A877F]">
+                <div key={idx} className="px-3 py-1.5 text-[10px] font-mono uppercase tracking-widest text-[#8E8E93]">
                   {item.label}
                 </div>
               );
@@ -124,12 +124,12 @@ const CommandPalette: React.FC<CommandPaletteProps> = ({ isOpen, onClose, onNavi
                 }}
                 className={`flex items-center justify-between px-3 py-2.5 rounded-xl cursor-pointer text-xs font-mono transition-colors ${
                   isSelected
-                    ? 'bg-[#151515] text-[#FAF7F0]'
-                    : 'text-[#151515] hover:bg-[#F1EBDD]'
+                    ? 'bg-[#F7D917] text-[#050505]'
+                    : 'text-[#F4F3EE] hover:bg-[#141418]'
                 }`}
               >
                 <div className="flex items-center gap-3">
-                  <div className={`w-6 h-6 rounded-lg flex items-center justify-center ${isSelected ? 'text-[#F04B16]' : 'text-[#8A877F]'}`}>
+                  <div className={`w-6 h-6 rounded-lg flex items-center justify-center ${isSelected ? 'text-[#050505]' : 'text-[#F7D917]'}`}>
                     {item.icon}
                   </div>
                   <span className="font-medium">{item.label}</span>
@@ -138,12 +138,12 @@ const CommandPalette: React.FC<CommandPaletteProps> = ({ isOpen, onClose, onNavi
                 <div className="flex items-center gap-2">
                   {item.shortcut && (
                     <span className={`text-[10px] px-1.5 py-0.5 rounded border ${
-                      isSelected ? 'bg-[#2A2A2A] text-[#FAF7F0] border-transparent' : 'bg-[#FAF7F0] text-[#8A877F] border-[#E2DAC8]'
+                      isSelected ? 'bg-[#050505] text-[#F7D917] border-transparent' : 'bg-[#050505] text-[#8E8E93] border-[#27272A]'
                     }`}>
                       {item.shortcut}
                     </span>
                   )}
-                  {isSelected && <ArrowRight className="w-3.5 h-3.5 text-[#F04B16]" />}
+                  {isSelected && <ArrowRight className="w-3.5 h-3.5 text-[#050505]" />}
                 </div>
               </div>
             );
@@ -151,9 +151,9 @@ const CommandPalette: React.FC<CommandPaletteProps> = ({ isOpen, onClose, onNavi
         </div>
 
         {/* Palette Footer */}
-        <div className="px-4 py-2.5 bg-[#F1EBDD]/60 border-t border-[#E2DAC8] flex items-center justify-between text-[10px] font-mono text-[#8A877F]">
-          <span>Dhanush D Prabhu // Studio Journal</span>
-          <span className="text-[#F04B16]">ESC to dismiss</span>
+        <div className="px-4 py-2.5 bg-[#050505] border-t border-[#1E1E22] flex items-center justify-between text-[10px] font-mono text-[#8E8E93]">
+          <span>Dhanush D Prabhu // Studio</span>
+          <span className="text-[#F7D917]">ESC to dismiss</span>
         </div>
       </div>
     </div>

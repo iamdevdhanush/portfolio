@@ -1,6 +1,5 @@
-import React from 'react';
-import { useScrollReveal } from '../hooks/useScrollReveal';
-import { isReducedMotionPreferred } from '../utils/smoothScroll';
+import React, { useEffect, useRef } from 'react';
+import { gsap, prefersReducedMotion } from '../utils/gsapMotion';
 
 interface ScrollRevealProps {
   children: React.ReactNode;
@@ -18,51 +17,57 @@ const ScrollReveal: React.FC<ScrollRevealProps> = ({
   delay = 0,
   className = '',
   direction = 'up',
-  distance = 18,
-  duration = 600,
+  distance = 22,
+  duration = 650,
   once = true,
   style = {},
 }) => {
-  const { ref, isVisible } = useScrollReveal<HTMLDivElement>({
-    delay,
-    once,
-    threshold: 0.12,
-  });
+  const ref = useRef<HTMLDivElement | null>(null);
 
-  const reducedMotion = isReducedMotionPreferred();
+  useEffect(() => {
+    const el = ref.current;
+    if (!el) return;
 
-  const getTransform = () => {
-    if (reducedMotion || isVisible || direction === 'none') return 'none';
-    switch (direction) {
-      case 'up':
-        return `translateY(${distance}px)`;
-      case 'down':
-        return `translateY(-${distance}px)`;
-      case 'left':
-        return `translateX(${distance}px)`;
-      case 'right':
-        return `translateX(-${distance}px)`;
-      default:
-        return 'none';
+    if (prefersReducedMotion()) {
+      gsap.set(el, { opacity: 1, x: 0, y: 0, clearProps: 'transform' });
+      return;
     }
-  };
 
-  const dynamicStyle: React.CSSProperties = {
-    ...style,
-    opacity: isVisible || reducedMotion ? 1 : 0,
-    transform: getTransform(),
-    transition: reducedMotion
-      ? 'none'
-      : `opacity ${duration}ms cubic-bezier(0.16, 1, 0.3, 1), transform ${duration}ms cubic-bezier(0.16, 1, 0.3, 1)`,
-    willChange: isVisible ? 'auto' : 'opacity, transform',
-  };
+    const fromVars: gsap.TweenVars = { opacity: 0 };
+    if (direction === 'up') fromVars.y = distance;
+    else if (direction === 'down') fromVars.y = -distance;
+    else if (direction === 'left') fromVars.x = distance;
+    else if (direction === 'right') fromVars.x = -distance;
+
+    const ctx = gsap.context(() => {
+      gsap.fromTo(
+        el,
+        fromVars,
+        {
+          opacity: 1,
+          x: 0,
+          y: 0,
+          duration: Math.min(duration, 550) / 1000,
+          delay: delay / 1000,
+          ease: 'power3.out',
+          clearProps: 'transform',
+          scrollTrigger: {
+            trigger: el,
+            start: 'top 95%',
+            once,
+          },
+        }
+      );
+    }, ref);
+
+    return () => ctx.revert();
+  }, [delay, direction, distance, duration, once]);
 
   return (
-    <div ref={ref} className={className} style={dynamicStyle}>
+    <div ref={ref} className={className} style={style}>
       {children}
     </div>
   );
 };
 
 export default ScrollReveal;
-
