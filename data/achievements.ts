@@ -104,25 +104,25 @@ export const achievementsData: AchievementDetail[] = [
         url: '/hackathons/sagara-1.jpeg',
         caption: '1st Place Trophy & Certificate of Achievement — CodeNeura, LBS College Sagara',
         isPlaceholder: false,
-        objectPosition: '50% 20%'
+        objectPosition: '50% 44%'
       },
       {
         url: '/hackathons/sagara-2.jpeg',
         caption: 'Winning Team outside LBS College of Arts, Science & Commerce, Sagara',
         isPlaceholder: false,
-        objectPosition: '50% 42%'
+        objectPosition: '50% 48%'
       },
       {
         url: '/hackathons/sagara-4.jpeg',
         caption: 'Team with 1st Place Trophy & Certificates — CodeNeura Tech-a-Thon',
         isPlaceholder: false,
-        objectPosition: '50% 28%'
+        objectPosition: '50% 52%'
       },
       {
         url: '/hackathons/sagara-3.jpeg',
         caption: 'Dhanush D Prabhu — 1st Place Winner, CodeNeura Inter-College Tech-a-Thon',
         isPlaceholder: false,
-        objectPosition: '50% 20%'
+        objectPosition: '50% 44%'
       }
     ],
     personalPhotos: [

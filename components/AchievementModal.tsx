@@ -202,7 +202,9 @@ const AchievementModal: React.FC<AchievementModalProps> = ({ achievement, onClos
                         key={photo.url}
                         type="button"
                         onClick={() => setLightboxIndex(idx + 1)}
-                        className="relative aspect-[16/10] rounded-xl overflow-hidden border border-[#27272A] bg-[#050505] group text-left cursor-pointer"
+                        className={`${
+                          achievement.eventPhotos.length === 2 && !achievement.eventVideo ? 'col-span-2 md:col-span-1' : ''
+                        } relative aspect-[16/10] rounded-xl overflow-hidden border border-[#27272A] bg-[#050505] group text-left cursor-pointer`}
                       >
                         <img
                           src={photo.url}
