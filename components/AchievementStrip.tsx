@@ -15,7 +15,6 @@ const AchievementStrip: React.FC = () => {
     'codeneura': 'Awarded 1st place for optimal algorithmic problem-solving and computational complexity under timed constraints.',
     'national-ai-hackathon': 'Selected in the top 5 finalists out of 100+ state engineering teams for Avana V2 spatial intelligence.',
     'state-hackathon-gmit': 'Delivered an end-to-end community emergency support platform under strict 24-hour sprint constraints.',
-    'ey-techathon': 'Advanced to Round 2 by designing scalable enterprise data pipelines for distributed workflows.',
     'green-it': 'Awarded 1st place for architectural modeling of machine state tracking and compute energy reduction.',
     'green-it-competition': 'Awarded 1st place for architectural modeling of machine state tracking and compute energy reduction.',
   };
@@ -37,7 +36,7 @@ const AchievementStrip: React.FC = () => {
               </h2>
               <div className="flex flex-wrap items-center gap-3 mt-2.5">
                 <span className="inline-block -rotate-2 px-3 py-0.5 rounded-full bg-[#F7D917] text-[#050505] font-mono text-[10px] sm:text-xs font-bold uppercase tracking-wider">
-                  ✦ 06 Citations ✦
+                  ✦ 05 Citations ✦
                 </span>
                 <p className="font-serif italic text-sm sm:text-base md:text-lg text-[#8E8E93]">
                   Documented competition records from collegiate, state, and national hackathons.

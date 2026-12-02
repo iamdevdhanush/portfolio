@@ -189,50 +189,6 @@ export const achievementsData: AchievementDetail[] = [
     ]
   },
   {
-    id: 'ey-techathon',
-    title: 'EY Techathon',
-    subtitle: 'Round 2 Qualifier — National Innovation Challenge by EY',
-    eventName: 'EY Techathon',
-    award: 'Round 2 Qualifier',
-    date: '2025',
-    location: 'National / Online',
-    organization: 'Ernst & Young (EY)',
-    badge: 'Round 2 Qualifier',
-    rank: 'Round 2 Qualifier',
-    category: 'Enterprise Cloud Architecture & Data Security',
-    projectOverview: 'A national engineering challenge by EY focused on enterprise-scale problem solving, cloud architecture, and secure software development.',
-    problemStatement: 'Designing scalable backend architectures that adhere to enterprise security, data compliance, and operational standards.',
-    whatIBuilt: 'Architectural documentation and technical design proposal for modular containerized services with robust authentication boundaries.',
-    individualContributions: [
-      'Authored the service architecture and database schema designs.',
-      'Formulated API security strategies including JWT validation and access control.'
-    ],
-    technologies: ['FastAPI', 'Docker', 'PostgreSQL', 'API Security'],
-    technicalChallenges: [
-      'Addressing enterprise requirements for data isolation and access control.',
-      'Balancing performance with strict validation rules.'
-    ],
-    solutions: [
-      'Designed stateless service endpoints with standardized error responses.',
-      'Utilized declarative infrastructure configurations for reproducible environments.'
-    ],
-    finalResults: [
-      'Qualified for Round 2 in a competitive national corporate hackathon.'
-    ],
-    keyTakeaways: [
-      'Security and predictability are primary considerations in enterprise systems.',
-      'Clear documentation is as important as working code.'
-    ],
-    eventPhotos: [],
-    personalPhotos: [
-      {
-        url: '/profile.jpg',
-        caption: 'Dhanush D Prabhu — EY Techathon Qualifier',
-        isPlaceholder: false
-      }
-    ]
-  },
-  {
     id: 'green-it',
     title: 'Green IT System Development Competition',
     subtitle: '1st Place Winner — Energy-Aware Compute Platform',

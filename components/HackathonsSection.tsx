@@ -52,13 +52,6 @@ const HackathonsSection: React.FC = () => {
       year: '2025',
       highlight: true,
     },
-    {
-      event: 'EY Techathon',
-      organization: 'Ernst & Young',
-      role: 'System Architect',
-      result: 'Round 2 Qualifier',
-      year: '2025',
-    },
   ];
 
   return (
@@ -76,7 +69,7 @@ const HackathonsSection: React.FC = () => {
             </h2>
           </div>
           <span className="font-mono text-xs text-[#8E8E93]">
-            [ 06 COMPETITIVE CYCLES ]
+            [ 05 COMPETITIVE CYCLES ]
           </span>
         </div>
       </ScrollReveal>

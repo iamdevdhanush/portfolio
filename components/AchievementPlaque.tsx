@@ -1,5 +1,5 @@
 import React from 'react';
-import { Trophy, Award, ShieldCheck, Binary, Compass, Activity, Cpu, Lock, Orbit } from 'lucide-react';
+import { Trophy, Award, Binary, Compass, Activity, Cpu, Orbit } from 'lucide-react';
 import type { AchievementDetail } from '../types';
 
 interface AchievementPlaqueProps {
@@ -62,15 +62,6 @@ const PLAQUE_CONFIGS: Record<string, PlaqueConfig> = {
     accentClass: 'text-emerald-400',
     stampText: 'STATE COMPETITION // 1ST PLACE',
     symbolNode: <Cpu className="w-4 h-4 sm:w-5 sm:h-5 text-emerald-400" />,
-  },
-  'ey-techathon': {
-    serial: 'CIT-2025-EY-05',
-    domainTag: 'ENTERPRISE ARCHITECTURE',
-    icon: ShieldCheck,
-    watermark: 'STATELESS REST // COMPLIANCE',
-    accentClass: 'text-yellow-400',
-    stampText: 'ERNST & YOUNG // QUALIFIER',
-    symbolNode: <Lock className="w-4 h-4 sm:w-5 sm:h-5 text-yellow-400" />,
   },
 };
 
