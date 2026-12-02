@@ -13,7 +13,7 @@
         "docW": 320,
         "bodyW": 320,
         "hasHorizontalOverflow": false,
-        "offenderCount": 6,
+        "offenderCount": 5,
         "topOffenders": [
           {
             "tag": "SPAN",
@@ -55,12 +55,12 @@
         },
         {
           "id": "projects",
-          "height": 4081,
+          "height": 3661,
           "fitsWidth": true
         },
         {
           "id": "achievements",
-          "height": 2884,
+          "height": 2470,
           "fitsWidth": true
         },
         {
@@ -70,7 +70,7 @@
         },
         {
           "id": "hackathons",
-          "height": 1289,
+          "height": 1129,
           "fitsWidth": true
         },
         {
@@ -101,7 +101,7 @@
         "docW": 360,
         "bodyW": 360,
         "hasHorizontalOverflow": false,
-        "offenderCount": 6,
+        "offenderCount": 5,
         "topOffenders": [
           {
             "tag": "SPAN",
@@ -143,12 +143,12 @@
         },
         {
           "id": "projects",
-          "height": 3879,
+          "height": 3553,
           "fitsWidth": true
         },
         {
           "id": "achievements",
-          "height": 2916,
+          "height": 2497,
           "fitsWidth": true
         },
         {
@@ -158,7 +158,7 @@
         },
         {
           "id": "hackathons",
-          "height": 1223,
+          "height": 1063,
           "fitsWidth": true
         },
         {
@@ -189,7 +189,7 @@
         "docW": 375,
         "bodyW": 375,
         "hasHorizontalOverflow": false,
-        "offenderCount": 6,
+        "offenderCount": 5,
         "topOffenders": [
           {
             "tag": "SPAN",
@@ -231,12 +231,12 @@
         },
         {
           "id": "projects",
-          "height": 3837,
+          "height": 3527,
           "fitsWidth": true
         },
         {
           "id": "achievements",
-          "height": 2972,
+          "height": 2544,
           "fitsWidth": true
         },
         {
@@ -246,7 +246,7 @@
         },
         {
           "id": "hackathons",
-          "height": 1223,
+          "height": 1063,
           "fitsWidth": true
         },
         {
@@ -277,7 +277,7 @@
         "docW": 390,
         "bodyW": 390,
         "hasHorizontalOverflow": false,
-        "offenderCount": 6,
+        "offenderCount": 5,
         "topOffenders": [
           {
             "tag": "SPAN",
@@ -319,12 +319,12 @@
         },
         {
           "id": "projects",
-          "height": 3701,
+          "height": 3400,
           "fitsWidth": true
         },
         {
           "id": "achievements",
-          "height": 2993,
+          "height": 2555,
           "fitsWidth": true
         },
         {
@@ -334,7 +334,7 @@
         },
         {
           "id": "hackathons",
-          "height": 1186,
+          "height": 1026,
           "fitsWidth": true
         },
         {
@@ -365,7 +365,7 @@
         "docW": 414,
         "bodyW": 414,
         "hasHorizontalOverflow": false,
-        "offenderCount": 6,
+        "offenderCount": 5,
         "topOffenders": [
           {
             "tag": "SPAN",
@@ -407,12 +407,12 @@
         },
         {
           "id": "projects",
-          "height": 3644,
+          "height": 3282,
           "fitsWidth": true
         },
         {
           "id": "achievements",
-          "height": 3044,
+          "height": 2591,
           "fitsWidth": true
         },
         {
@@ -422,7 +422,7 @@
         },
         {
           "id": "hackathons",
-          "height": 1186,
+          "height": 1026,
           "fitsWidth": true
         },
         {
@@ -453,7 +453,7 @@
         "docW": 430,
         "bodyW": 430,
         "hasHorizontalOverflow": false,
-        "offenderCount": 6,
+        "offenderCount": 5,
         "topOffenders": [
           {
             "tag": "SPAN",
@@ -495,12 +495,12 @@
         },
         {
           "id": "projects",
-          "height": 3559,
+          "height": 3196,
           "fitsWidth": true
         },
         {
           "id": "achievements",
-          "height": 3104,
+          "height": 2641,
           "fitsWidth": true
         },
         {
@@ -510,7 +510,7 @@
         },
         {
           "id": "hackathons",
-          "height": 1186,
+          "height": 1026,
           "fitsWidth": true
         },
         {
@@ -541,7 +541,7 @@
         "docW": 762,
         "bodyW": 762,
         "hasHorizontalOverflow": false,
-        "offenderCount": 5,
+        "offenderCount": 4,
         "topOffenders": [
           {
             "tag": "SPAN",
@@ -583,7 +583,7 @@
         },
         {
           "id": "projects",
-          "height": 3659,
+          "height": 3216,
           "fitsWidth": true
         },
         {
@@ -598,7 +598,7 @@
         },
         {
           "id": "hackathons",
-          "height": 904,
+          "height": 817,
           "fitsWidth": true
         },
         {
@@ -629,7 +629,7 @@
         "docW": 1018,
         "bodyW": 1018,
         "hasHorizontalOverflow": false,
-        "offenderCount": 8,
+        "offenderCount": 7,
         "topOffenders": [
           {
             "tag": "DIV",
@@ -671,7 +671,7 @@
         },
         {
           "id": "projects",
-          "height": 2882,
+          "height": 2489,
           "fitsWidth": true
         },
         {
@@ -686,7 +686,7 @@
         },
         {
           "id": "hackathons",
-          "height": 832,
+          "height": 745,
           "fitsWidth": true
         },
         {
@@ -717,7 +717,7 @@
         "docW": 1274,
         "bodyW": 1274,
         "hasHorizontalOverflow": false,
-        "offenderCount": 5,
+        "offenderCount": 4,
         "topOffenders": [
           {
             "tag": "DIV",
@@ -759,7 +759,7 @@
         },
         {
           "id": "projects",
-          "height": 2675,
+          "height": 2341,
           "fitsWidth": true
         },
         {
@@ -774,7 +774,7 @@
         },
         {
           "id": "hackathons",
-          "height": 832,
+          "height": 745,
           "fitsWidth": true
         },
         {
@@ -805,7 +805,7 @@
         "docW": 1434,
         "bodyW": 1434,
         "hasHorizontalOverflow": false,
-        "offenderCount": 2,
+        "offenderCount": 1,
         "topOffenders": [
           {
             "tag": "SPAN",
@@ -813,13 +813,6 @@
             "className": "font-mono text-[42px] sm:text-[72px] font-black up",
             "right": 1738,
             "width": 1258
-          },
-          {
-            "tag": "SPAN",
-            "id": "",
-            "className": "font-mono text-[42px] sm:text-[72px] font-black up",
-            "right": 1763,
-            "width": 1308
           }
         ]
       },
@@ -840,7 +833,7 @@
         },
         {
           "id": "projects",
-          "height": 2675,
+          "height": 2341,
           "fitsWidth": true
         },
         {
@@ -855,7 +848,7 @@
         },
         {
           "id": "hackathons",
-          "height": 832,
+          "height": 745,
           "fitsWidth": true
         },
         {

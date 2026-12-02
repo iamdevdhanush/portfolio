@@ -61,163 +61,136 @@ const ProjectsSection: React.FC<ProjectsSectionProps> = ({ onNavigate: _onNaviga
         <div className="space-y-8 sm:space-y-12 md:space-y-16">
 
           {/* ============================================================ */}
-          {/* 00. ORBITAL — NASA SPACE APPS CHALLENGE 2026 SHOWCASE         */}
+          {/* 00. ORBITAL — COMPACT FEATURED SPACE ARCHAEOLOGY SPREAD      */}
           {/* ============================================================ */}
           {orbital && (
-            <ScrollReveal direction="up" distance={22} duration={650}>
-              <article className="relative border border-[#F7D917]/40 hover:border-[#F7D917] rounded-2xl p-5 sm:p-8 lg:p-10 bg-gradient-to-br from-[#0C0C0E] via-[#09090B] to-[#050505] transition-colors duration-300 overflow-hidden">
-                {/* Top Recognition & Event Strip */}
-                <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-3 mb-6 pb-5 border-b border-[#1E1E22]">
-                  <div className="flex flex-wrap items-center gap-2">
-                    <span className="font-mono text-xs font-bold text-[#F7D917]">00 //</span>
-                    <span className="inline-flex items-center gap-1.5 px-3 py-0.5 rounded-full font-mono text-[10px] sm:text-xs font-bold uppercase bg-[#F7D917] text-[#050505]">
-                      <Trophy className="w-3 h-3 shrink-0" />
-                      <span>Best Creative Solution Award</span>
-                    </span>
-                    <span className="px-2.5 py-0.5 rounded-full font-mono text-[10px] sm:text-xs font-bold uppercase bg-[#3B3BFF] text-[#F4F3EE]">
-                      Local Nominee
-                    </span>
-                  </div>
+            <ScrollReveal direction="up" distance={20} duration={600}>
+              <article className="relative border border-[#F7D917]/40 hover:border-[#F7D917] rounded-2xl p-5 sm:p-6 lg:p-8 bg-gradient-to-br from-[#0C0C0E] via-[#09090B] to-[#050505] transition-colors duration-300">
+                <div className="grid grid-cols-1 lg:grid-cols-12 gap-5 lg:gap-7 items-center">
 
-                  <div className="flex flex-wrap items-center gap-x-4 gap-y-1 font-mono text-[10px] sm:text-xs text-[#8E8E93]">
-                    <span className="inline-flex items-center gap-1.5 text-[#F4F3EE]">
-                      <Orbit className="w-3.5 h-3.5 text-[#F7D917]" />
-                      <span>NASA Space Apps Challenge 2026</span>
-                    </span>
-                    <span className="inline-flex items-center gap-1">
-                      <Calendar className="w-3 h-3 text-[#FF3B1D]" />
-                      <span>Nov 14–15, 2026</span>
-                    </span>
-                    <span className="inline-flex items-center gap-1">
-                      <MapPin className="w-3 h-3 text-[#FF3B1D]" />
-                      <span>JNNCE, Shivamogga</span>
-                    </span>
-                  </div>
-                </div>
-
-                {/* Title, Tagline & Action Row */}
-                <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-6">
-                  <div>
-                    <h3 className="font-['Anton',sans-serif] text-5xl sm:text-6xl lg:text-7xl text-[#F4F3EE] tracking-tight uppercase leading-[0.9]">
-                      {orbital.title}
-                    </h3>
-                    <p className="font-serif italic text-lg sm:text-2xl text-[#F7D917] mt-1.5">
-                      {orbital.subtitle}
-                    </p>
-                  </div>
-
-                  {/* Primary Action Pills */}
-                  <div className="flex flex-wrap items-center gap-2 sm:gap-2.5 w-full md:w-auto">
-                    <Link
-                      to={`/project/${orbital.slug}`}
-                      className="flex-1 sm:flex-initial px-4 sm:px-5 py-2.5 bg-[#F7D917] text-[#050505] hover:bg-[#FF3B1D] hover:text-[#F4F3EE] font-mono text-xs font-bold uppercase tracking-wider rounded-full transition-colors flex items-center justify-center gap-1.5 cursor-pointer active:scale-95 min-h-[44px]"
-                    >
-                      <span>Case Study</span>
-                      <ArrowUpRight className="w-3.5 h-3.5 shrink-0" />
-                    </Link>
-                    {orbital.liveLink && (
-                      <a
-                        href={orbital.liveLink}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        className="px-4 py-2.5 rounded-full border border-[#27272A] hover:border-[#F7D917] text-[#F4F3EE] hover:text-[#F7D917] font-mono text-xs font-bold uppercase tracking-wider transition-colors flex items-center justify-center gap-1.5 min-h-[44px]"
-                      >
-                        <ExternalLink className="w-3.5 h-3.5 shrink-0" />
-                        <span>Live</span>
-                      </a>
-                    )}
-                    {orbital.demoLink && (
-                      <a
-                        href={orbital.demoLink}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        className="px-4 py-2.5 rounded-full border border-[#27272A] hover:border-[#FF3B1D] text-[#F4F3EE] hover:text-[#FF3B1D] font-mono text-xs font-bold uppercase tracking-wider transition-colors flex items-center justify-center gap-1.5 min-h-[44px]"
-                      >
-                        <Play className="w-3.5 h-3.5 shrink-0" />
-                        <span>Demo</span>
-                      </a>
-                    )}
-                  </div>
-                </div>
-
-                {/* Asymmetrical Showcase Grid: Story & Stack (Left) + Real Visual Archive Preview (Right) */}
-                <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-8 items-start">
-                  <div className="lg:col-span-5 space-y-4">
-                    {orbital.quote && (
-                      <blockquote className="border-l-2 border-[#F7D917] pl-3.5 py-0.5 font-serif italic text-sm sm:text-base text-[#F4F3EE]/90">
-                        “{orbital.quote}”
-                      </blockquote>
-                    )}
-
-                    <p className="font-sans text-xs sm:text-sm text-[#F4F3EE]/80 leading-relaxed">
-                      {orbital.description} Visitors explore historic landers, rovers, and scientific instruments across the Moon and Mars with interactive 3D models and virtual curator <strong className="text-[#F4F3EE]">Dr. Mae Vance</strong>.
-                    </p>
-
-                    <div className="grid grid-cols-2 gap-2 text-[11px] font-mono">
-                      <div className="p-2.5 rounded-lg bg-[#050505] border border-[#1E1E22]">
-                        <span className="text-[#F7D917] block font-bold">01. DESTINATIONS</span>
-                        <span className="text-[#8E8E93]">Moon & Mars Sites</span>
-                      </div>
-                      <div className="p-2.5 rounded-lg bg-[#050505] border border-[#1E1E22]">
-                        <span className="text-[#FF3B1D] block font-bold">02. CURATOR</span>
-                        <span className="text-[#8E8E93]">Dr. Mae Vance</span>
-                      </div>
-                      <div className="p-2.5 rounded-lg bg-[#050505] border border-[#1E1E22]">
-                        <span className="text-[#10B981] block font-bold">03. 3D ENGINE</span>
-                        <span className="text-[#8E8E93]">Three.js + R3F</span>
-                      </div>
-                      <div className="p-2.5 rounded-lg bg-[#050505] border border-[#1E1E22]">
-                        <span className="text-[#3B3BFF] block font-bold">04. ARCHIVES</span>
-                        <span className="text-[#8E8E93]">NASA PDS & 3D</span>
-                      </div>
+                  {/* Left Column: Compact Editorial Info, Badges, Stack & Links */}
+                  <div className="lg:col-span-7 space-y-3">
+                    {/* Recognition & Event Metadata */}
+                    <div className="flex flex-wrap items-center gap-1.5 sm:gap-2">
+                      <span className="font-mono text-xs font-bold text-[#F7D917]">00 //</span>
+                      <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full font-mono text-[10px] font-bold uppercase bg-[#F7D917] text-[#050505]">
+                        <Trophy className="w-3 h-3 shrink-0" />
+                        <span>Best Creative Solution Award</span>
+                      </span>
+                      <span className="px-2.5 py-0.5 rounded-full font-mono text-[10px] font-bold uppercase bg-[#3B3BFF] text-[#F4F3EE]">
+                        Local Nominee
+                      </span>
                     </div>
 
-                    <div className="flex flex-wrap gap-1.5 pt-1">
-                      {['React', 'TypeScript', 'Three.js', 'React Three Fiber', 'Zustand', 'GSAP', 'Framer Motion'].map((tech) => (
+                    <div className="flex flex-wrap items-center gap-x-3 gap-y-1 font-mono text-[10px] sm:text-[11px] text-[#8E8E93]">
+                      <span className="inline-flex items-center gap-1 text-[#F4F3EE]">
+                        <Orbit className="w-3 h-3 text-[#F7D917]" />
+                        <span>NASA Space Apps Challenge 2026</span>
+                      </span>
+                      <span className="inline-flex items-center gap-1">
+                        <Calendar className="w-3 h-3 text-[#FF3B1D]" />
+                        <span>Nov 14–15, 2026</span>
+                      </span>
+                      <span className="inline-flex items-center gap-1">
+                        <MapPin className="w-3 h-3 text-[#FF3B1D]" />
+                        <span>JNNCE, Shivamogga</span>
+                      </span>
+                    </div>
+
+                    {/* Title & Tagline */}
+                    <div className="flex flex-wrap items-baseline gap-x-3 gap-y-0.5">
+                      <h3 className="font-['Anton',sans-serif] text-3xl sm:text-4xl lg:text-5xl text-[#F4F3EE] tracking-tight uppercase leading-none">
+                        {orbital.title}
+                      </h3>
+                      <span className="font-serif italic text-sm sm:text-base text-[#F7D917]">
+                        — {orbital.subtitle}
+                      </span>
+                    </div>
+
+                    {/* Short Description */}
+                    <p className="font-sans text-xs sm:text-sm text-[#F4F3EE]/85 leading-relaxed">
+                      {orbital.description} Features interactive 3D models, Moon and Mars environments, curated storytelling, and virtual curator <strong className="text-[#F4F3EE]">Dr. Mae Vance</strong>.
+                    </p>
+
+                    {/* Technology Stack */}
+                    <div className="flex flex-wrap gap-1.5">
+                      {orbital.tags.map((tech) => (
                         <span
                           key={tech}
-                          className="font-mono text-[10px] sm:text-xs text-[#F4F3EE] bg-[#050505] px-2.5 py-1 rounded-full border border-[#27272A]"
+                          className="font-mono text-[10px] sm:text-[11px] text-[#F4F3EE] bg-[#050505] px-2 py-0.5 rounded-full border border-[#27272A]"
                         >
                           {tech}
                         </span>
                       ))}
                     </div>
+
+                    {/* Action Pills */}
+                    <div className="flex flex-wrap items-center gap-2 pt-1">
+                      <Link
+                        to={`/project/${orbital.slug}`}
+                        className="flex-1 sm:flex-initial px-4 sm:px-5 py-2 bg-[#F7D917] text-[#050505] hover:bg-[#FF3B1D] hover:text-[#F4F3EE] font-mono text-xs font-bold uppercase tracking-wider rounded-full transition-colors flex items-center justify-center gap-1.5 cursor-pointer active:scale-95 min-h-[40px]"
+                      >
+                        <span>Case Study</span>
+                        <ArrowUpRight className="w-3.5 h-3.5 shrink-0" />
+                      </Link>
+                      {orbital.liveLink && (
+                        <a
+                          href={orbital.liveLink}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="px-3.5 py-2 rounded-full border border-[#27272A] hover:border-[#F7D917] text-[#F4F3EE] hover:text-[#F7D917] font-mono text-xs font-bold uppercase tracking-wider transition-colors flex items-center justify-center gap-1.5 min-h-[40px]"
+                        >
+                          <ExternalLink className="w-3.5 h-3.5 shrink-0" />
+                          <span>Live Project</span>
+                        </a>
+                      )}
+                      {orbital.demoLink && (
+                        <a
+                          href={orbital.demoLink}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="px-3.5 py-2 rounded-full border border-[#27272A] hover:border-[#FF3B1D] text-[#F4F3EE] hover:text-[#FF3B1D] font-mono text-xs font-bold uppercase tracking-wider transition-colors flex items-center justify-center gap-1.5 min-h-[40px]"
+                        >
+                          <Play className="w-3.5 h-3.5 shrink-0" />
+                          <span>Demo</span>
+                        </a>
+                      )}
+                    </div>
                   </div>
 
-                  {/* Right: Authentic Live Screenshots Switcher */}
-                  <div className="lg:col-span-7 bg-[#050505] border border-[#1E1E22] rounded-xl p-3 sm:p-4 space-y-3">
-                    <div className="flex flex-wrap items-center justify-between gap-2 pb-2 border-b border-[#1E1E22]">
-                      <span className="font-mono text-[10px] sm:text-xs uppercase tracking-wider text-[#F4F3EE] font-bold flex items-center gap-1.5">
-                        <Orbit className="w-3.5 h-3.5 text-[#F7D917]" />
-                        <span>Live Space Archaeology Museum</span>
+                  {/* Right Column: Compact Visual Preview */}
+                  <div className="lg:col-span-5 bg-[#050505] border border-[#1E1E22] rounded-xl p-2.5 sm:p-3 space-y-2">
+                    <div className="flex items-center justify-between gap-2 pb-1.5 border-b border-[#1E1E22]">
+                      <span className="font-mono text-[10px] uppercase tracking-wider text-[#8E8E93] font-semibold truncate">
+                        {orbitalSlide === 0 ? '01 // Prologue' : '02 // Moon & Mars'}
                       </span>
-                      <div className="flex items-center gap-1.5">
+                      <div className="flex items-center gap-1 shrink-0">
                         <button
                           type="button"
                           onClick={() => setOrbitalSlide(0)}
-                          className={`px-2.5 py-1 rounded-full font-mono text-[10px] uppercase transition-colors cursor-pointer ${
+                          className={`px-2 py-0.5 rounded-full font-mono text-[9px] uppercase transition-colors cursor-pointer ${
                             orbitalSlide === 0
                               ? 'bg-[#F7D917] text-[#050505] font-bold'
                               : 'bg-[#0C0C0E] text-[#8E8E93] hover:text-[#F4F3EE] border border-[#27272A]'
                           }`}
                         >
-                          01. Prologue
+                          01
                         </button>
                         <button
                           type="button"
                           onClick={() => setOrbitalSlide(1)}
-                          className={`px-2.5 py-1 rounded-full font-mono text-[10px] uppercase transition-colors cursor-pointer ${
+                          className={`px-2 py-0.5 rounded-full font-mono text-[9px] uppercase transition-colors cursor-pointer ${
                             orbitalSlide === 1
                               ? 'bg-[#F7D917] text-[#050505] font-bold'
                               : 'bg-[#0C0C0E] text-[#8E8E93] hover:text-[#F4F3EE] border border-[#27272A]'
                           }`}
                         >
-                          02. Destinations
+                          02
                         </button>
                       </div>
                     </div>
 
-                    <div className="relative w-full aspect-[16/10] rounded-lg overflow-hidden border border-[#1E1E22] bg-[#09090B] group">
+                    <div className="relative w-full aspect-[16/10] max-h-[210px] sm:max-h-[240px] lg:max-h-none rounded-lg overflow-hidden border border-[#1E1E22] bg-[#09090B] group">
                       <img
                         src={orbitalSlide === 0 ? '/projects/orbital-hero.png' : '/projects/orbital-explore.png'}
                         alt={
@@ -225,19 +198,14 @@ const ProjectsSection: React.FC<ProjectsSectionProps> = ({ onNavigate: _onNaviga
                             ? 'ORBITAL — Interactive Space Artifact Archive Prologue'
                             : 'ORBITAL — Moon and Mars Exhibition Destinations'
                         }
-                        width="800"
-                        height="500"
+                        width="640"
+                        height="400"
                         loading="lazy"
                         className="w-full h-full object-cover object-top group-hover:scale-[1.02] transition-transform duration-500"
                       />
-                      <div className="absolute bottom-2 left-2.5 right-2.5 flex items-center justify-between text-[10px] font-mono text-[#F4F3EE]/90 bg-[#050505]/80 backdrop-blur-sm px-2.5 py-1 rounded border border-[#27272A]">
-                        <span>
-                          {orbitalSlide === 0 ? 'CHAPTER 01 // ARRIVAL PROLOGUE' : 'CHAPTER 04 // MOON & MARS ARCHIVES'}
-                        </span>
-                        <span className="text-[#F7D917] font-bold">48-HR BUILD</span>
-                      </div>
                     </div>
                   </div>
+
                 </div>
               </article>
             </ScrollReveal>
