@@ -5,6 +5,7 @@ import Navbar from './components/Navbar';
 import CommandPalette from './components/CommandPalette';
 import HomePage from './pages/HomePage';
 import ProjectPage from './pages/ProjectPage';
+import HackathonPage from './pages/HackathonPage';
 
 import { scrollToSection } from './utils/smoothScroll';
 
@@ -14,11 +15,11 @@ export default function App() {
   const [activeSection, setActiveSection] = useState('home');
   const navigate = useNavigate();
   const location = useLocation();
-  const isProjectPage = location.pathname.startsWith('/project/');
+  const isSubPage = location.pathname.startsWith('/project/') || location.pathname.startsWith('/hackathon/');
 
   useEffect(() => {
-    if (isProjectPage) setActiveSection('');
-  }, [isProjectPage]);
+    if (isSubPage) setActiveSection('');
+  }, [isSubPage]);
 
   const performSafeNavigation = useCallback((id: string) => {
     setIsCmdOpen(false);
@@ -89,6 +90,7 @@ export default function App() {
             }
           />
           <Route path="/project/:slug" element={<ProjectPage />} />
+          <Route path="/hackathon/:id" element={<HackathonPage />} />
           <Route path="*" element={<NavigateToHome />} />
         </Routes>
       </main>

@@ -1,11 +1,13 @@
 import React, { useState } from 'react';
-import { Trophy, Calendar, Award, Camera, Maximize2 } from 'lucide-react';
+import { Link } from 'react-router-dom';
+import { Trophy, Calendar, Award, Camera, Maximize2, ArrowUpRight } from 'lucide-react';
 import ScrollReveal from './ScrollReveal';
 import EditorialVideoPlayer from './EditorialVideoPlayer';
 import MediaLightbox from './MediaLightbox';
 import type { AchievementPhoto } from '../types';
 
 interface HackathonEntry {
+  id: string;
   event: string;
   organization: string;
   role: string;
@@ -78,6 +80,7 @@ const HackathonsSection: React.FC = () => {
 
   const hackathons: HackathonEntry[] = [
     {
+      id: 'nasa-space-apps-2026',
       event: 'NASA Space Apps Challenge 2026 (48-Hr Hackathon)',
       organization: 'JNNCE, Shivamogga · Nov 14–15, 2026',
       role: 'ORBITAL — Space Archaeology',
@@ -86,6 +89,7 @@ const HackathonsSection: React.FC = () => {
       highlight: true,
     },
     {
+      id: 'codeneura',
       event: 'CodeNeura Inter-College Tech-a-Thon',
       organization: 'LBS College, Sagara',
       role: 'Lead Developer',
@@ -94,6 +98,7 @@ const HackathonsSection: React.FC = () => {
       highlight: true,
     },
     {
+      id: 'national-ai-hackathon',
       event: 'National Level AI Hackathon',
       organization: 'SJBIT Bengaluru',
       role: 'Project Lead (Avana V2)',
@@ -102,6 +107,7 @@ const HackathonsSection: React.FC = () => {
       highlight: true,
     },
     {
+      id: 'state-hackathon-gmit',
       event: 'State Level Hackathon',
       organization: 'GMIT Davangere',
       role: 'Team Lead (Little Heartbeat)',
@@ -109,6 +115,7 @@ const HackathonsSection: React.FC = () => {
       year: '2025',
     },
     {
+      id: 'green-it',
       event: 'Green IT System Development',
       organization: 'State Level Competition',
       role: 'Lead Developer (GreenOps)',
@@ -145,8 +152,11 @@ const HackathonsSection: React.FC = () => {
       {/* High-Contrast Editorial Timeline Table */}
       <div className="border border-[#1E1E22] rounded-2xl bg-[#0C0C0E] overflow-hidden divide-y divide-[#1E1E22] mb-12 sm:mb-16">
         {hackathons.map((item, idx) => (
-          <ScrollReveal key={item.event} delay={idx * 35} direction="up" distance={12} duration={450}>
-            <div className="group p-4 sm:p-5 hover:bg-[#141418] transition-all duration-200 flex flex-col md:flex-row md:items-center justify-between gap-2.5 sm:gap-4 relative pl-5 sm:pl-7">
+          <ScrollReveal key={item.id} delay={idx * 35} direction="up" distance={12} duration={450}>
+            <Link
+              to={`/hackathon/${item.id}`}
+              className="group p-4 sm:p-5 hover:bg-[#141418] transition-all duration-200 flex flex-col md:flex-row md:items-center justify-between gap-2.5 sm:gap-4 relative pl-5 sm:pl-7 cursor-pointer"
+            >
 
               {/* Active Left Indicator */}
               <div className="absolute left-0 top-0 bottom-0 w-1 bg-transparent group-hover:bg-[#F7D917] transition-colors" />
@@ -188,13 +198,16 @@ const HackathonsSection: React.FC = () => {
                 </span>
               </div>
 
-              {/* Year */}
-              <div className="md:w-1/12 flex items-center md:justify-end font-mono text-[11px] sm:text-xs text-[#8E8E93] pl-7 md:pl-0">
-                <Calendar className="w-3 h-3 mr-1 md:hidden" />
-                <span>{item.year}</span>
+              {/* Year + Page Arrow */}
+              <div className="md:w-1/12 flex items-center justify-between md:justify-end gap-1.5 font-mono text-[11px] sm:text-xs text-[#8E8E93] group-hover:text-[#F7D917] pl-7 md:pl-0 transition-colors">
+                <span className="inline-flex items-center">
+                  <Calendar className="w-3 h-3 mr-1 md:hidden" />
+                  <span>{item.year}</span>
+                </span>
+                <ArrowUpRight className="w-3.5 h-3.5 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
               </div>
 
-            </div>
+            </Link>
           </ScrollReveal>
         ))}
       </div>
@@ -405,11 +418,13 @@ const HackathonsSection: React.FC = () => {
             </div>
 
             <div className="grid grid-cols-1 md:grid-cols-12 gap-3 sm:gap-4">
-              {/* Custom Editorial Video Showcase */}
+              {/* Custom Editorial Video Showcase (Muted) */}
               <EditorialVideoPlayer
                 src="/hackathons/gmit.mp4"
                 poster="/hackathons/gmit-3.jpeg"
                 caption="GMIT Davangere — 24-Hour Hackathon Highlight"
+                forceMuted
+                autoPlayMuted
                 className="md:col-span-6 aspect-[16/10] md:aspect-auto md:min-h-[340px]"
               />
 
