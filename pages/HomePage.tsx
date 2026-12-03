@@ -7,13 +7,14 @@ import AchievementStrip from '../components/AchievementStrip';
 import AboutSection from '../components/AboutSection';
 import HackathonsSection from '../components/HackathonsSection';
 import SkillsSection from '../components/SkillsSection';
+import GitHubActivitySection from '../components/GitHubActivitySection';
 import ContactSection from '../components/ContactSection';
 import Footer from '../components/Footer';
 import { homeSEO } from '../data/seo';
 import { personSchema, websiteSchema } from '../data/structuredData';
 import { scrollToSection } from '../utils/smoothScroll';
 
-const SECTION_IDS = ['home', 'projects', 'achievements', 'about', 'hackathons', 'skills', 'contact'];
+const SECTION_IDS = ['home', 'projects', 'achievements', 'about', 'hackathons', 'skills', 'github', 'contact'];
 
 interface HomePageProps {
   onNavigate: (id: string) => void;
@@ -97,10 +98,11 @@ const HomePage: React.FC<HomePageProps> = ({ onNavigate, onSectionChange }) => {
           <AboutSection />
         </div>
 
-        {/* 5 & 6. Hackathons & Technical Repertoire */}
+        {/* 5, 6 & 7. Hackathons, Technical Repertoire & GitHub Activity */}
         <div className="max-w-6xl mx-auto px-4 sm:px-8">
           <HackathonsSection />
           <SkillsSection />
+          <GitHubActivitySection />
         </div>
 
         {/* 7 & 8. Contact & Footer */}
