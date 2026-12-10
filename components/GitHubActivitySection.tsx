@@ -28,11 +28,11 @@ const CACHE_KEY = 'github_activity_cache_v1';
 const CACHE_TTL_MS = 15 * 60 * 1000;
 
 const LEVEL_STYLES: Record<0 | 1 | 2 | 3 | 4, string> = {
-  0: 'bg-[#141418] border-[#1E1E22]',
-  1: 'bg-[#4A3F0B] border-[#665710]',
-  2: 'bg-[#9E8610] border-[#C2A414]',
-  3: 'bg-[#F7D917] border-[#FFE548]',
-  4: 'bg-[#FF3B1D] border-[#FF624A] shadow-[0_0_8px_rgba(255,59,29,0.45)]',
+  0: 'bg-[#121215] border-[#1E1E22]',
+  1: 'bg-[#3B3309] border-[#52460C]',
+  2: 'bg-[#7A680D] border-[#9E8610]',
+  3: 'bg-[#C4A612] border-[#E0BE15]',
+  4: 'bg-[#F7D917] border-[#FFF066] shadow-[0_0_10px_rgba(247,217,23,0.45)]',
 };
 
 function computeStreaks(days: ContributionDay[]): { current: number; longest: number } {
@@ -247,10 +247,28 @@ const GitHubActivitySection: React.FC = () => {
         }
       );
 
+      gsap.fromTo(
+        '.gh-stat-card',
+        { opacity: 0, y: 16 },
+        {
+          opacity: 1,
+          y: 0,
+          duration: 0.5,
+          stagger: 0.08,
+          ease: 'power3.out',
+          clearProps: 'transform',
+          scrollTrigger: {
+            trigger: sectionRef.current,
+            start: 'top 88%',
+            once: true,
+          },
+        }
+      );
+
       gsap.to('.gh-abstract-float', {
-        y: -10,
-        rotation: 3,
-        duration: 3.5,
+        y: -8,
+        rotation: 2.5,
+        duration: 4,
         repeat: -1,
         yoyo: true,
         ease: 'sine.inOut',
@@ -268,12 +286,25 @@ const GitHubActivitySection: React.FC = () => {
       id="github"
       className="py-12 sm:py-16 md:py-22 scroll-mt-24 relative overflow-hidden"
     >
-      {/* Abstract Background Elements */}
+      {/* Subtle Background Grain, Ambient Yellow Light & Orbital Abstract Geometry */}
       <div className="absolute inset-0 pointer-events-none overflow-hidden" aria-hidden="true">
-        <svg viewBox="0 0 600 260" className="gh-abstract-float absolute -right-16 top-4 w-80 sm:w-[460px] opacity-30" fill="none">
-          <path d="M40 200 C 160 40, 360 220, 560 45" stroke="#F7D917" strokeWidth="1.5" strokeDasharray="6 6" />
-          <circle cx="440" cy="110" r="70" stroke="#3B3BFF" strokeWidth="1.5" />
-          <circle cx="560" cy="45" r="7" fill="#FF3B1D" />
+        <div className="absolute inset-0 ink-grain opacity-50" />
+        <div className="absolute -top-24 right-1/4 w-[460px] max-w-full h-[460px] bg-[radial-gradient(circle,_rgba(247,217,23,0.06)_0%,_transparent_70%)] blur-3xl" />
+        <div className="absolute -bottom-24 -left-24 w-[380px] max-w-full h-[380px] bg-[radial-gradient(circle,_rgba(20,184,166,0.04)_0%,_transparent_70%)] blur-3xl" />
+
+        {/* Upper-Right Orbital Arcs & Flowing Line */}
+        <svg viewBox="0 0 600 260" className="gh-abstract-float absolute -right-14 -top-2 w-80 sm:w-[480px] opacity-35" fill="none">
+          <path d="M40 200 C 160 40, 360 220, 560 45" stroke="#F7D917" strokeWidth="1.25" strokeDasharray="5 6" />
+          <ellipse cx="445" cy="110" rx="115" ry="48" transform="rotate(-14 445 110)" stroke="#F7D917" strokeOpacity="0.35" strokeWidth="1" />
+          <circle cx="445" cy="110" r="68" stroke="#27272A" strokeWidth="1.25" />
+          <circle cx="560" cy="45" r="5" fill="#F7D917" />
+          <circle cx="332" cy="126" r="3.5" fill="#14B8A6" />
+        </svg>
+
+        {/* Partially Cropped Lower-Left Geometric Ring */}
+        <svg viewBox="0 0 220 220" className="absolute -left-20 -bottom-16 w-52 sm:w-64 opacity-25" fill="none">
+          <circle cx="110" cy="110" r="92" stroke="#F7D917" strokeWidth="1" strokeDasharray="4 6" />
+          <circle cx="110" cy="110" r="58" stroke="#27272A" strokeWidth="1.5" />
         </svg>
       </div>
 
@@ -283,7 +314,7 @@ const GitHubActivitySection: React.FC = () => {
         <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-8 sm:mb-12 pb-5 border-b border-[#1E1E22]">
           <div>
             <div className="flex items-center gap-2 mb-2 font-mono text-[11px] sm:text-xs uppercase tracking-widest text-[#F7D917]">
-              <span className="w-2 h-2 rounded-full bg-[#10B981] animate-pulse" />
+              <span className="w-2 h-2 rounded-full bg-[#14B8A6] animate-pulse" />
               <span>Live Telemetry // Open Source Activity</span>
             </div>
             <h2 className="font-['Anton',sans-serif] text-4xl sm:text-6xl md:text-7xl text-[#F4F3EE] tracking-tight uppercase leading-[0.95]">
@@ -295,7 +326,7 @@ const GitHubActivitySection: React.FC = () => {
             href={user?.html_url || `https://github.com/${GITHUB_USERNAME}`}
             target="_blank"
             rel="noopener noreferrer"
-            className="inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-full bg-[#F7D917] text-[#050505] hover:bg-[#FF3B1D] hover:text-[#F4F3EE] font-mono text-xs font-bold uppercase tracking-wider transition-colors min-h-[44px] self-start md:self-auto"
+            className="inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-full bg-[#F7D917] text-[#050505] hover:bg-[#F4F3EE] font-mono text-xs font-bold uppercase tracking-wider transition-all duration-200 hover:-translate-y-0.5 min-h-[44px] self-start md:self-auto"
           >
             <Github className="w-4 h-4 shrink-0" />
             <span>@{GITHUB_USERNAME}</span>
@@ -333,7 +364,7 @@ const GitHubActivitySection: React.FC = () => {
             <div className="lg:col-span-4 space-y-4">
 
               {/* Profile Overview */}
-              <div className="relative rounded-2xl border border-[#27272A] bg-[#0C0C0E]/90 backdrop-blur-md p-5 space-y-4 overflow-hidden">
+              <div className="gh-stat-card relative rounded-2xl border border-[#27272A] hover:border-[#F7D917]/50 bg-[#0C0C0E]/90 backdrop-blur-md p-5 space-y-4 overflow-hidden transition-all duration-300">
                 <div className="flex items-center gap-3.5">
                   <div className="relative shrink-0">
                     <img
@@ -344,7 +375,7 @@ const GitHubActivitySection: React.FC = () => {
                       loading="lazy"
                       className="w-16 h-16 rounded-full object-cover border-2 border-[#F7D917]"
                     />
-                    <span className="absolute -bottom-1 -right-1 px-1.5 py-0.5 rounded bg-[#050505] border border-[#27272A] font-mono text-[8px] font-bold text-[#10B981]">
+                    <span className="absolute -bottom-1 -right-1 px-1.5 py-0.5 rounded bg-[#050505] border border-[#14B8A6]/40 font-mono text-[8px] font-bold text-[#14B8A6]">
                       LIVE
                     </span>
                   </div>
@@ -357,7 +388,7 @@ const GitHubActivitySection: React.FC = () => {
                       @{user?.login || GITHUB_USERNAME}
                     </p>
                     <p className="font-mono text-[10px] text-[#8E8E93] flex items-center gap-1 mt-0.5">
-                      <Calendar className="w-3 h-3 text-[#FF3B1D]" />
+                      <Calendar className="w-3 h-3 text-[#14B8A6]" />
                       <span>Member since {joinedYear}</span>
                     </p>
                   </div>
@@ -365,7 +396,7 @@ const GitHubActivitySection: React.FC = () => {
 
                 {/* Compact Profile Metrics */}
                 <div className="grid grid-cols-3 gap-2 pt-3 border-t border-[#1E1E22] text-center">
-                  <div className="p-2 rounded-lg bg-[#050505] border border-[#1E1E22]">
+                  <div className="p-2 rounded-lg bg-[#050505] border border-[#1E1E22] hover:border-[#F7D917]/40 hover:-translate-y-0.5 transition-all duration-200">
                     <FolderGit2 className="w-3.5 h-3.5 text-[#F7D917] mx-auto mb-1" />
                     <span className="font-['Anton',sans-serif] text-xl text-[#F4F3EE] block leading-none">
                       <AnimatedNumber value={user?.public_repos ?? 0} triggerKey="repos" />
@@ -373,16 +404,16 @@ const GitHubActivitySection: React.FC = () => {
                     <span className="font-mono text-[9px] text-[#8E8E93] uppercase">Repos</span>
                   </div>
 
-                  <div className="p-2 rounded-lg bg-[#050505] border border-[#1E1E22]">
-                    <Users className="w-3.5 h-3.5 text-[#3B3BFF] mx-auto mb-1" />
+                  <div className="p-2 rounded-lg bg-[#050505] border border-[#1E1E22] hover:border-[#F7D917]/40 hover:-translate-y-0.5 transition-all duration-200">
+                    <Users className="w-3.5 h-3.5 text-[#14B8A6] mx-auto mb-1" />
                     <span className="font-['Anton',sans-serif] text-xl text-[#F4F3EE] block leading-none">
                       <AnimatedNumber value={user?.followers ?? 0} triggerKey="followers" />
                     </span>
                     <span className="font-mono text-[9px] text-[#8E8E93] uppercase">Followers</span>
                   </div>
 
-                  <div className="p-2 rounded-lg bg-[#050505] border border-[#1E1E22]">
-                    <Calendar className="w-3.5 h-3.5 text-[#10B981] mx-auto mb-1" />
+                  <div className="p-2 rounded-lg bg-[#050505] border border-[#1E1E22] hover:border-[#F7D917]/40 hover:-translate-y-0.5 transition-all duration-200">
+                    <Calendar className="w-3.5 h-3.5 text-[#8E8E93] mx-auto mb-1" />
                     <span className="font-['Anton',sans-serif] text-xl text-[#F4F3EE] block leading-none">
                       {joinedYear}
                     </span>
@@ -393,7 +424,7 @@ const GitHubActivitySection: React.FC = () => {
 
               {/* Developer Streak & Total Statistics */}
               <div className="grid grid-cols-3 lg:grid-cols-1 gap-2.5 sm:gap-3">
-                <div className="rounded-xl border border-[#1E1E22] bg-[#0C0C0E] p-3.5 sm:p-4 flex flex-col lg:flex-row lg:items-center justify-between gap-1">
+                <div className="gh-stat-card rounded-xl border border-[#1E1E22] hover:border-[#F7D917]/50 hover:-translate-y-0.5 transition-all duration-200 bg-[#0C0C0E] p-3.5 sm:p-4 flex flex-col lg:flex-row lg:items-center justify-between gap-1">
                   <div className="flex items-center gap-2 font-mono text-[10px] sm:text-xs text-[#8E8E93] uppercase">
                     <GitCommit className="w-4 h-4 text-[#F7D917] shrink-0" />
                     <span>Yearly Total</span>
@@ -403,9 +434,9 @@ const GitHubActivitySection: React.FC = () => {
                   </span>
                 </div>
 
-                <div className="rounded-xl border border-[#1E1E22] bg-[#0C0C0E] p-3.5 sm:p-4 flex flex-col lg:flex-row lg:items-center justify-between gap-1">
+                <div className="gh-stat-card rounded-xl border border-[#1E1E22] hover:border-[#F7D917]/50 hover:-translate-y-0.5 transition-all duration-200 bg-[#0C0C0E] p-3.5 sm:p-4 flex flex-col lg:flex-row lg:items-center justify-between gap-1">
                   <div className="flex items-center gap-2 font-mono text-[10px] sm:text-xs text-[#8E8E93] uppercase">
-                    <Flame className="w-4 h-4 text-[#FF3B1D] shrink-0" />
+                    <Flame className="w-4 h-4 text-[#14B8A6] shrink-0" />
                     <span>Current Streak</span>
                   </div>
                   <span className="font-['Anton',sans-serif] text-2xl sm:text-3xl text-[#F4F3EE] tracking-tight">
@@ -413,9 +444,9 @@ const GitHubActivitySection: React.FC = () => {
                   </span>
                 </div>
 
-                <div className="rounded-xl border border-[#1E1E22] bg-[#0C0C0E] p-3.5 sm:p-4 flex flex-col lg:flex-row lg:items-center justify-between gap-1">
+                <div className="gh-stat-card rounded-xl border border-[#1E1E22] hover:border-[#F7D917]/50 hover:-translate-y-0.5 transition-all duration-200 bg-[#0C0C0E] p-3.5 sm:p-4 flex flex-col lg:flex-row lg:items-center justify-between gap-1">
                   <div className="flex items-center gap-2 font-mono text-[10px] sm:text-xs text-[#8E8E93] uppercase">
-                    <Trophy className="w-4 h-4 text-[#10B981] shrink-0" />
+                    <Trophy className="w-4 h-4 text-[#F7D917] shrink-0" />
                     <span>Longest Streak</span>
                   </div>
                   <span className="font-['Anton',sans-serif] text-2xl sm:text-3xl text-[#F4F3EE] tracking-tight">
